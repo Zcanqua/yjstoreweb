@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="2700" viewBox="0 0 1060 2700" role="img" aria-labelledby="title description">
+  <title id="title">Wireframe lima halaman utama YJ Store</title>
+  <desc id="description">Sketsa beranda publik, katalog game, detail top-up, checkout, dan dashboard admin.</desc>
+  <defs>
+    <style>
+      .frame{fill:#fff;stroke:#9aa3b2;stroke-width:2}.screen{fill:#f4f6f9;stroke:#d2d8e1;stroke-width:1.5}.box{fill:#fff;stroke:#8994a5;stroke-width:1.5}.soft{fill:#e9edf3;stroke:#b7c0cc;stroke-width:1}.accent{fill:#f8e6e8;stroke:#d94755;stroke-width:1.5}.nav{fill:#232936}.navtext{font:14px Arial,sans-serif;fill:#fff}.title{font:700 19px Arial,sans-serif;fill:#293142}.label{font:14px Arial,sans-serif;fill:#4b5565}.small{font:12px Arial,sans-serif;fill:#6b7482}.btn{fill:#d92d3d}.btntext{font:700 13px Arial,sans-serif;fill:#fff}.heading{font:700 20px Arial,sans-serif;fill:#202838}
+    </style>
+  </defs>
+
+  <g transform="translate(20,20)">
+    <rect class="frame" width="1020" height="500" rx="14"/>
+    <text class="heading" x="24" y="32">1. Beranda Publik</text>
+    <rect class="screen" x="24" y="48" width="972" height="430" rx="8"/>
+    <rect class="nav" x="40" y="62" width="940" height="54" rx="8"/>
+    <circle cx="68" cy="89" r="17" fill="#d92d3d"/><text class="navtext" x="58" y="94">YJ</text>
+    <text class="navtext" x="98" y="94">YJ STORE</text><text class="navtext" x="510" y="94">Beranda　 Game　 Transaksi　 Forum</text>
+    <rect class="soft" x="865" y="73" width="95" height="32" rx="8"/><text class="small" x="881" y="94">Cari game</text>
+    <rect class="accent" x="40" y="130" width="940" height="130" rx="12"/>
+    <text class="title" x="64" y="171">Top up game favoritmu</text><text class="small" x="64" y="198">Promo dan layanan digital dalam satu tempat</text>
+    <rect class="btn" x="64" y="215" width="132" height="30" rx="7"/><text class="btntext" x="81" y="235">Jelajahi katalog</text>
+    <rect class="box" x="40" y="276" width="940" height="70" rx="10"/>
+    <text class="small" x="62" y="303">SALDO SAYA</text><text class="title" x="62" y="329">Rp 250.000</text>
+    <text class="small" x="770" y="314">Poin tersedia　 1.250</text>
+    <text class="title" x="40" y="376">Game Populer</text>
+    <g>
+      <rect class="box" x="40" y="390" width="220" height="72" rx="9"/><rect class="soft" x="53" y="402" width="46" height="46" rx="8"/><text class="label" x="112" y="421">Mobile Legends</text><text class="small" x="112" y="442">Top up diamond</text>
+      <rect class="box" x="280" y="390" width="220" height="72" rx="9"/><rect class="soft" x="293" y="402" width="46" height="46" rx="8"/><text class="label" x="352" y="421">Free Fire</text><text class="small" x="352" y="442">Top up diamond</text>
+      <rect class="box" x="520" y="390" width="220" height="72" rx="9"/><rect class="soft" x="533" y="402" width="46" height="46" rx="8"/><text class="label" x="592" y="421">Roblox</text><text class="small" x="592" y="442">Robux dan item</text>
+      <rect class="box" x="760" y="390" width="220" height="72" rx="9"/><rect class="soft" x="773" y="402" width="46" height="46" rx="8"/><text class="label" x="832" y="421">PUBG Mobile</text><text class="small" x="832" y="442">UC</text>
+    </g>
+  </g>
+
+  <g transform="translate(20,560)">
+    <rect class="frame" width="1020" height="500" rx="14"/>
+    <text class="heading" x="24" y="32">2. Katalog Game</text>
+    <rect class="screen" x="24" y="48" width="972" height="430" rx="8"/>
+    <rect class="nav" x="40" y="62" width="940" height="54" rx="8"/>
+    <circle cx="68" cy="89" r="17" fill="#d92d3d"/><text class="navtext" x="58" y="94">YJ</text><text class="navtext" x="98" y="94">YJ STORE</text><text class="navtext" x="530" y="94">Beranda　 Game　 Transaksi　 Akun</text>
+    <text class="title" x="46" y="153">Pilih Game</text><text class="small" x="46" y="176">Temukan produk top-up yang kamu butuhkan</text>
+    <rect class="box" x="46" y="190" width="550" height="38" rx="8"/><text class="small" x="62" y="214">Cari nama game atau produk...</text>
+    <rect class="soft" x="614" y="190" width="110" height="38" rx="8"/><text class="small" x="640" y="214">Semua</text>
+    <rect class="soft" x="736" y="190" width="110" height="38" rx="8"/><text class="small" x="765" y="214">Game</text>
+    <rect class="soft" x="858" y="190" width="110" height="38" rx="8"/><text class="small" x="885" y="214">E-Wallet</text>
+    <g>
+      <rect class="box" x="46" y="248" width="216" height="200" rx="10"/><rect class="soft" x="61" y="263" width="186" height="100" rx="7"/><text class="label" x="61" y="388">Mobile Legends</text><text class="small" x="61" y="410">Diamond tersedia</text><rect class="btn" x="61" y="420" width="186" height="24" rx="6"/>
+      <rect class="box" x="278" y="248" width="216" height="200" rx="10"/><rect class="soft" x="293" y="263" width="186" height="100" rx="7"/><text class="label" x="293" y="388">Free Fire</text><text class="small" x="293" y="410">Diamond tersedia</text><rect class="btn" x="293" y="420" width="186" height="24" rx="6"/>
+      <rect class="box" x="510" y="248" width="216" height="200" rx="10"/><rect class="soft" x="525" y="263" width="186" height="100" rx="7"/><text class="label" x="525" y="388">Roblox</text><text class="small" x="525" y="410">Robux dan item</text><rect class="btn" x="525" y="420" width="186" height="24" rx="6"/>
+      <rect class="box" x="742" y="248" width="226" height="200" rx="10"/><rect class="soft" x="757" y="263" width="196" height="100" rx="7"/><text class="label" x="757" y="388">PUBG Mobile</text><text class="small" x="757" y="410">UC tersedia</text><rect class="btn" x="757" y="420" width="196" height="24" rx="6"/>
+    </g>
+  </g>
+
+  <g transform="translate(20,1100)">
+    <rect class="frame" width="1020" height="500" rx="14"/>
+    <text class="heading" x="24" y="32">3. Detail / Form Top-Up</text>
+    <rect class="screen" x="24" y="48" width="972" height="430" rx="8"/>
+    <rect class="nav" x="40" y="62" width="940" height="54" rx="8"/>
+    <circle cx="68" cy="89" r="17" fill="#d92d3d"/><text class="navtext" x="58" y="94">YJ</text><text class="navtext" x="98" y="94">YJ STORE</text><text class="navtext" x="530" y="94">Beranda　 Game　 Transaksi　 Akun</text>
+    <text class="small" x="46" y="145">Game / Mobile Legends / Top-Up</text>
+    <rect class="box" x="46" y="160" width="290" height="286" rx="10"/><rect class="soft" x="64" y="178" width="254" height="128" rx="8"/><text class="title" x="64" y="337">Mobile Legends</text><text class="small" x="64" y="361">Diamond resmi, proses cepat</text><text class="small" x="64" y="387">Bantuan tersedia melalui live chat</text>
+    <rect class="box" x="354" y="160" width="614" height="286" rx="10"/>
+    <text class="title" x="376" y="190">1. Masukkan data akun</text><rect class="box" x="376" y="205" width="270" height="42" rx="7"/><text class="small" x="392" y="231">User ID</text><rect class="box" x="660" y="205" width="286" height="42" rx="7"/><text class="small" x="676" y="231">Zone ID</text>
+    <text class="title" x="376" y="279">2. Pilih nominal</text><rect class="soft" x="376" y="295" width="174" height="54" rx="8"/><text class="label" x="394" y="327">86 Diamonds</text><rect class="soft" x="562" y="295" width="174" height="54" rx="8"/><text class="label" x="580" y="327">172 Diamonds</text><rect class="soft" x="748" y="295" width="198" height="54" rx="8"/><text class="label" x="766" y="327">257 Diamonds</text>
+    <text class="title" x="376" y="382">3. Metode pembayaran</text><rect class="box" x="376" y="395" width="250" height="34" rx="7"/><text class="small" x="392" y="417">Saldo YJ Store / Midtrans</text><rect class="btn" x="786" y="395" width="160" height="36" rx="7"/><text class="btntext" x="818" y="418">Buat Pesanan</text>
+  </g>
+
+  <g transform="translate(20,1640)">
+    <rect class="frame" width="1020" height="500" rx="14"/>
+    <text class="heading" x="24" y="32">4. Checkout</text>
+    <rect class="screen" x="24" y="48" width="972" height="430" rx="8"/>
+    <rect class="nav" x="40" y="62" width="940" height="54" rx="8"/>
+    <circle cx="68" cy="89" r="17" fill="#d92d3d"/><text class="navtext" x="58" y="94">YJ</text><text class="navtext" x="98" y="94">YJ STORE</text><text class="navtext" x="530" y="94">Beranda　 Game　 Transaksi　 Akun</text>
+    <text class="title" x="46" y="152">Konfirmasi Pesanan</text><text class="small" x="46" y="174">Periksa detail dan pilih kanal pembayaran</text>
+    <rect class="box" x="46" y="190" width="590" height="250" rx="10"/>
+    <text class="title" x="68" y="220">Ringkasan</text><text class="label" x="68" y="253">Mobile Legends · 86 Diamonds</text><text class="small" x="68" y="278">User ID: 123456 · Zone ID: 1234</text>
+    <line x1="68" y1="296" x2="614" y2="296" stroke="#d4dae3"/><text class="small" x="68" y="324">Subtotal</text><text class="label" x="546" y="324">Rp 20.000</text>
+    <text class="small" x="68" y="352">Voucher</text><rect class="box" x="146" y="334" width="300" height="34" rx="7"/><text class="small" x="161" y="356">Pilih voucher</text>
+    <line x1="68" y1="381" x2="614" y2="381" stroke="#d4dae3"/><text class="title" x="68" y="414">Total</text><text class="title" x="528" y="414">Rp 20.000</text>
+    <rect class="box" x="654" y="190" width="314" height="250" rx="10"/>
+    <text class="title" x="676" y="220">Pembayaran</text><rect class="accent" x="676" y="239" width="270" height="55" rx="8"/><circle cx="697" cy="266" r="8" fill="#d92d3d"/><text class="label" x="716" y="263">Midtrans</text><text class="small" x="716" y="282">QRIS / E-Wallet / Bank</text>
+    <rect class="box" x="676" y="306" width="270" height="55" rx="8"/><circle cx="697" cy="333" r="8" fill="#fff" stroke="#8994a5"/><text class="label" x="716" y="330">Saldo YJ Store</text><text class="small" x="716" y="349">Bayar dari saldo akun</text>
+    <rect class="btn" x="676" y="378" width="270" height="42" rx="8"/><text class="btntext" x="758" y="404">Bayar Sekarang</text>
+  </g>
+
+  <g transform="translate(20,2180)">
+    <rect class="frame" width="1020" height="500" rx="14"/>
+    <text class="heading" x="24" y="32">5. Dashboard Admin</text>
+    <rect class="screen" x="24" y="48" width="972" height="430" rx="8"/>
+    <rect class="nav" x="40" y="62" width="940" height="54" rx="8"/><text class="navtext" x="60" y="95">YJ STORE · ADMIN</text><text class="navtext" x="805" y="95">Admin　 Keluar</text>
+    <rect class="nav" x="40" y="128" width="190" height="330" rx="8"/><text class="navtext" x="60" y="162">Dashboard</text><text class="navtext" x="60" y="198">Pesanan</text><text class="navtext" x="60" y="234">Produk</text><text class="navtext" x="60" y="270">Pengguna</text><text class="navtext" x="60" y="306">Top-Up</text><text class="navtext" x="60" y="342">Pengaturan</text>
+    <text class="title" x="254" y="154">Ringkasan Toko</text>
+    <rect class="box" x="254" y="172" width="168" height="80" rx="8"/><text class="small" x="270" y="198">Pesanan hari ini</text><text class="title" x="270" y="232">128</text>
+    <rect class="box" x="434" y="172" width="168" height="80" rx="8"/><text class="small" x="450" y="198">Pendapatan</text><text class="title" x="450" y="232">Rp 4,2 jt</text>
+    <rect class="box" x="614" y="172" width="168" height="80" rx="8"/><text class="small" x="630" y="198">Pengguna</text><text class="title" x="630" y="232">2.410</text>
+    <rect class="box" x="794" y="172" width="174" height="80" rx="8"/><text class="small" x="810" y="198">Menunggu</text><text class="title" x="810" y="232">12</text>
+    <text class="title" x="254" y="286">Pesanan Terbaru</text><rect class="box" x="254" y="300" width="714" height="142" rx="8"/>
+    <rect class="soft" x="266" y="312" width="690" height="30" rx="4"/><text class="small" x="278" y="332">Order</text><text class="small" x="442" y="332">Pelanggan</text><text class="small" x="600" y="332">Status</text><text class="small" x="740" y="332">Total</text><text class="small" x="866" y="332">Aksi</text>
+    <line x1="266" y1="374" x2="956" y2="374" stroke="#e0e4eb"/><line x1="266" y1="406" x2="956" y2="406" stroke="#e0e4eb"/>
+    <text class="small" x="278" y="363">YJ-1024</text><text class="small" x="442" y="363">user_demo</text><text class="small" x="600" y="363">Menunggu</text><text class="small" x="740" y="363">Rp 20.000</text><rect class="btn" x="860" y="348" width="78" height="24" rx="5"/>
+    <text class="small" x="278" y="395">YJ-1023</text><text class="small" x="442" y="395">player01</text><text class="small" x="600" y="395">Selesai</text><text class="small" x="740" y="395">Rp 50.000</text><rect class="soft" x="860" y="380" width="78" height="24" rx="5"/>
+  </g>
+</svg>

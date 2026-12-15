@@ -1,4 +1,81 @@
 <header class="storefront-header">
+    <style>
+        .theme-toggle {
+            display: inline-flex;
+            min-width: 42px;
+            height: 42px;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 0 11px;
+            border: 1px solid rgba(255, 255, 255, .18);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, .08);
+            color: #f3f4f6;
+            cursor: pointer;
+            transition: background-color .2s, transform .2s;
+        }
+
+        .theme-toggle:hover { background: rgba(255, 255, 255, .16); transform: translateY(-1px); }
+        .theme-toggle:focus-visible { outline: 2px solid #f04452; outline-offset: 3px; }
+        .theme-toggle .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            clip-path: inset(50%);
+        }
+
+        html[data-theme="dark"] {
+            color-scheme: dark;
+            --background: #11141b;
+            --white: #1d222c;
+            --text: #eef1f6;
+            --muted: #a4acba;
+            --border: #343b48;
+        }
+
+        html[data-theme="dark"] body {
+            background-color: #11141b !important;
+            color: #eef1f6 !important;
+        }
+
+        html[data-theme="dark"] body :is(
+            .home-container, .game-container, .account-container, .checkout-wrap,
+            .checkout-card, .checkout-voucher, .checkout-option, .topup-container,
+            .catalog-topup, .limited-page, .privacy-page, .transaction, .filters,
+            .voucher-card, .voucher-owned, .forum-lobby, .forum-chat, .forum-category-card,
+            .forum-message, .account-settings-card, .account-menu-section,
+            .yc-chat-panel, .yc-chat-layout
+        ) {
+            border-color: #343b48 !important;
+            background-color: #1d222c !important;
+            color: #eef1f6 !important;
+        }
+
+        html[data-theme="dark"] body :is(
+            .home-container, .game-container, .account-container, .checkout-wrap,
+            .checkout-card, .checkout-voucher, .checkout-option, .topup-container,
+            .catalog-topup, .limited-page, .privacy-page, .transaction, .filters,
+            .voucher-card, .voucher-owned, .forum-lobby, .forum-chat, .forum-category-card,
+            .forum-message, .account-settings-card, .account-menu-section,
+            .yc-chat-panel, .yc-chat-layout
+        ) :is(h1, h2, h3, p, label, strong, small, span, li, dt, dd, td, th) {
+            color: inherit;
+        }
+
+        html[data-theme="dark"] body :is(input, select, textarea) {
+            border-color: #465064 !important;
+            background-color: #151922 !important;
+            color: #eef1f6 !important;
+        }
+
+        @media (max-width: 600px) {
+            .theme-toggle { min-width: 38px; width: 38px; height: 38px; padding: 0; }
+        }
+    </style>
     <div class="storefront-header-top">
         <a class="storefront-brand" href="{{ route('home') }}" aria-label="YJ Store - Beranda">
             <span class="storefront-brand-mark" aria-hidden="true">
@@ -15,6 +92,10 @@
         </a>
 
         <div class="storefront-header-actions">
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Aktifkan tema gelap" aria-pressed="false" title="Aktifkan tema gelap">
+                <span id="theme-toggle-icon" aria-hidden="true">☾</span>
+                <span class="sr-only" id="theme-toggle-label">Tema gelap</span>
+            </button>
             <form class="storefront-search" action="{{ route('game') }}" method="GET" role="search">
                 <button
                     class="storefront-search-toggle"
@@ -124,6 +205,34 @@
 </header>
 
 <script>
+    (() => {
+        const key = 'yj-store-theme';
+        const button = document.getElementById('theme-toggle');
+        const icon = document.getElementById('theme-toggle-icon');
+        const label = document.getElementById('theme-toggle-label');
+
+        if (!button || !icon || !label) return;
+
+        const setTheme = theme => {
+            const isDark = theme === 'dark';
+            document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+            button.setAttribute('aria-pressed', String(isDark));
+            button.setAttribute('aria-label', isDark ? 'Aktifkan tema terang' : 'Aktifkan tema gelap');
+            button.title = isDark ? 'Aktifkan tema terang' : 'Aktifkan tema gelap';
+            icon.textContent = isDark ? '☀' : '☾';
+            label.textContent = isDark ? 'Tema terang' : 'Tema gelap';
+        };
+
+        const savedTheme = localStorage.getItem(key);
+        setTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+        button.addEventListener('click', () => {
+            const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+            localStorage.setItem(key, nextTheme);
+            setTheme(nextTheme);
+        });
+    })();
+
     (() => {
         const search = document.querySelector('.storefront-search');
         if (!search) return;

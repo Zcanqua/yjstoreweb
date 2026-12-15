@@ -91,3 +91,6 @@ npm run build
 - [ERD 3NF](docs/ERD.md)
 - [Template UAT Silang](docs/UAT_TEMPLATE.md)
 - [Panduan Bukti Screenshot](docs/SCREENSHOTS_README.md)
+- [Wireframe lima halaman utama](docs/WIREFRAMES.md)
+
+Tema gelap dapat diaktifkan dari tombol bulan/matahari di header storefront; preferensi disimpan pada browser dengan key `yj-store-theme`.

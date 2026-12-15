@@ -62,6 +62,17 @@ class AccountAndPaymentTest extends TestCase
             );
     }
 
+    public function test_storefront_theme_toggle_is_accessible_and_persists_a_theme_preference(): void
+    {
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('id="theme-toggle"', false)
+            ->assertSee('aria-label="Aktifkan tema gelap"', false)
+            ->assertSee("localStorage.setItem(key, nextTheme)", false)
+            ->assertSee('yj-store-theme', false)
+            ->assertSee('html[data-theme="dark"]', false);
+    }
+
     public function test_auth_pages_use_one_optimized_background_without_admin_controls(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);
