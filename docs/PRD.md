@@ -24,6 +24,7 @@ YJ Store adalah aplikasi top-up game dan e-wallet yang memungkinkan pengguna mem
 - Endpoint sensitif dilindungi autentikasi atau peran admin.
 - Input divalidasi oleh server dengan response HTTP 422.
 - Mutasi multi-tabel menggunakan transaksi database.
+- Mutasi top-up, e-wallet, checkout, voucher, poin, dan notifikasi Midtrans menggunakan transaksi atomik serta `lockForUpdate`.
 - Relasi digunakan dengan eager loading untuk mencegah N+1.
 - Kueri daftar menggunakan paginasi.
 - Tampilan mendukung layar 375px.

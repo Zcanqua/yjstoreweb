@@ -59,4 +59,29 @@ class ApiTest extends TestCase
             ])
             ->assertJsonValidationErrors(['email', 'password']);
     }
+
+    public function test_api_registration_creates_user_and_token_atomically(): void
+    {
+        $response = $this->postJson('/api/register', [
+            'username' => 'transaction_user',
+            'email' => 'transaction@example.com',
+            'password' => 'password123',
+            'password_confirmation' => 'password123',
+        ]);
+
+        $response->assertCreated()
+            ->assertJsonPath('status', 'success')
+            ->assertJsonStructure([
+                'status',
+                'message',
+                'data' => ['user', 'token'],
+            ]);
+
+        $this->assertDatabaseHas('users', [
+            'username' => 'transaction_user',
+            'email' => 'transaction@example.com',
+            'role' => 'user',
+        ]);
+        $this->assertDatabaseCount('personal_access_tokens', 1);
+    }
 }

@@ -8,6 +8,7 @@ use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -67,22 +68,22 @@ class TopUpController extends Controller
         }
 
         $reference = 'YJ-SALDO-' . strtoupper(Str::random(12));
-        $topUp = TopUp::create([
+        $topUp = DB::transaction(fn (): TopUp => TopUp::create([
             'user_id' => $request->user()->id,
             'amount' => $validated['amount'],
             'payment_method' => 'Midtrans',
             'payment_channel' => $validated['payment_channel'],
             'payment_reference' => $reference,
             'status' => 'pending',
-        ]);
+        ]));
 
         try {
             $paymentUrl = $midtrans->createPaymentUrl($topUp, $topUp->payment_channel);
-            $topUp->update(['payment_url' => $paymentUrl]);
+            DB::transaction(fn () => $topUp->update(['payment_url' => $paymentUrl]));
 
             return redirect()->away($paymentUrl);
         } catch (RequestException|ConnectionException|UnexpectedValueException $exception) {
-            $topUp->update(['status' => 'failed']);
+            DB::transaction(fn () => $topUp->update(['status' => 'failed']));
             Log::error('Midtrans wallet top-up creation failed.', [
                 'payment_reference' => $reference,
                 'error' => $exception->getMessage(),

@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
 
 class AuthController extends Controller
 {
@@ -18,19 +19,24 @@ class AuthController extends Controller
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ]);
 
-        $user = User::create([
-            'username' => User::generateUniqueUsername($validated['username']),
-            'email' => strtolower(trim($validated['email'])),
-            'password' => $validated['password'],
-            'role' => 'user',
-        ]);
+        $result = DB::transaction(function () use ($validated): array {
+            $user = User::create([
+                'username' => User::generateUniqueUsername($validated['username']),
+                'email' => strtolower(trim($validated['email'])),
+                'password' => $validated['password'],
+                'role' => 'user',
+            ]);
 
-        $token = $user->createToken('api-token')->plainTextToken;
+            return [
+                'user' => $user,
+                'token' => $user->createToken('api-token')->plainTextToken,
+            ];
+        });
 
         return response()->json([
             'status' => 'success',
             'message' => 'Registrasi berhasil.',
-            'data' => ['user' => $user, 'token' => $token],
+            'data' => $result,
         ], 201);
     }
 

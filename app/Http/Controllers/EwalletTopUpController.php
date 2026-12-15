@@ -10,6 +10,7 @@ use Illuminate\Http\Client\RequestException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -86,7 +87,7 @@ class EwalletTopUpController extends Controller
 
         $reference = 'YJ-EW-' . strtoupper(Str::random(10));
         $total = $data['amount'] + self::SERVICE_FEE;
-        $order = Order::create([
+        $order = DB::transaction(fn (): Order => Order::create([
             'user_id' => $request->user()->id,
             'order_number' => $reference,
             'game_name' => 'E-Wallet',
@@ -102,15 +103,15 @@ class EwalletTopUpController extends Controller
             'status' => 'pending',
             'fulfillment_status' => 'pending',
             'payment_reference' => $reference,
-        ]);
+        ]));
 
         try {
             $paymentUrl = $midtrans->createPaymentUrl($order, $order->payment_channel);
-            $order->update(['payment_url' => $paymentUrl]);
+            DB::transaction(fn () => $order->update(['payment_url' => $paymentUrl]));
 
             return redirect()->away($paymentUrl);
         } catch (RequestException|ConnectionException|UnexpectedValueException $exception) {
-            $order->update(['status' => 'failed']);
+            DB::transaction(fn () => $order->update(['status' => 'failed']));
             Log::error('Midtrans E-Wallet top-up checkout creation failed.', [
                 'order_number' => $reference,
                 'error' => $exception->getMessage(),
