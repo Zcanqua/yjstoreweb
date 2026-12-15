@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kelola Pesanan - YJ Store</title>
+    <link rel="stylesheet" href="../asset/style.css?v=">
+    <style>
+        body { background:#111; color:#fff; font-family:Arial,sans-serif; }
+        .container { max-width:1200px; margin:35px auto; padding:20px; }
+        .top { display:flex; justify-content:space-between; align-items:center; gap:15px; flex-wrap:wrap; }
+        .panel { background:#202020; padding:20px; border-radius:14px; margin-top:24px; overflow-x:auto; }
+        table { width:100%; min-width:850px; border-collapse:collapse; }
+        th,td { padding:13px; border-bottom:1px solid #393939; text-align:left; }
+        th { color:#ff6868; }
+        a,button { display:inline-block; padding:9px 12px; border:0; border-radius:7px; text-decoration:none; cursor:pointer; font-size:13px; }
+        .primary { background:#e53935; color:#fff; }
+        .secondary { background:#383838; color:#fff; }
+        .danger { background:#a51f1f; color:#fff; }
+        .success { background:#174d30; color:#a9ffc5; padding:6px 9px; border-radius:7px; }
+        .pending { background:#584517; color:#ffe29a; padding:6px 9px; border-radius:7px; }
+        .failed,.cancelled { background:#501e1e; color:#ffb2b2; padding:6px 9px; border-radius:7px; }
+        .message { background:#174d30; padding:12px; border-radius:8px; margin-top:20px; }
+        .actions { display:flex; gap:6px; align-items:center; }
+        form { margin:0; }
+        .pagination { margin-top:20px; }
+    </style>
+</head>
+<body class="admin-page">
+<div class="container">
+    <div class="top">
+        <div>
+            <h1>Kelola Pesanan</h1>
+            <p>YJ Store Admin</p>
+        </div>
+        <div>
+            <a class="secondary" href="../dashboard.html">Dashboard</a>
+            <a class="primary" href="../orders-create.html">+ Tambah Pesanan</a>
+        </div>
+    </div>
+
+    
+        <div class="message"></div>
+    
+        <div class="message">
+            
+                <p>User Demo</p>
+            </div>
+    <div class="panel">
+        <table>
+            <thead>
+                <tr>
+                    <th>No. Pesanan</th>
+                    <th>Pelanggan</th>
+                    <th>Game</th>
+                    <th>Produk</th>
+                    <th>Harga</th>
+                    <th>Status</th>
+                    <th>Pemenuhan</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                    <tr>
+                        <td>YJ-2026-001</td>
+                        <td>Mobile Legends</td>
+                        <td>Mobile Legends</td>
+                        <td>Paket Diamond</td>
+                        <td>Rp150.000</td>
+                        <td>
+                            <span class="Berhasil">
+                                Berhasil
+                            </span>
+                        </td>
+                        <td>Mobile Legends</td>
+                        <td>
+                            <div class="actions">
+                                <a class="secondary"
+                                   href="../#">Detail</a>
+
+                                <a class="primary"
+                                   href="../orders-edit.html">Edit</a>
+
+                                <form action="#"
+                                      method="POST"
+                                      onsubmit="return confirm('Yakin ingin menghapus pesanan ini?')">
+                                    
+                                    <button class="danger" type="submit">Hapus</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                <tr>
+                        <td colspan="8">Belum ada pesanan.</td>
+                    </tr>
+                </tbody>
+        </table>
+
+        <div class="pagination">
+            User Demo
+        </div>
+    </div>
+</div>
+    <!-- COOKIE CONSENT -->
+<aside class="cookie-consent" id="cookie-consent" aria-labelledby="cookie-consent-title" hidden>
+    <div class="cookie-consent-copy">
+        <span class="cookie-consent-icon" aria-hidden="true">🍪</span>
+        <div>
+            <h2 id="cookie-consent-title">Privasi pilihanmu</h2>
+            <p>YJ Store menggunakan cookies penting untuk login dan keamanan. Kamu dapat menerima atau menolak cookies opsional.</p>
+            <a href="../privacy.html">Pelajari kebijakan privasi</a>
+        </div>
+    </div>
+    <div class="cookie-consent-actions">
+        <button class="cookie-consent-reject" type="button" data-cookie-choice="rejected">Tolak cookies</button>
+        <button class="cookie-consent-accept" type="button" data-cookie-choice="accepted">Terima cookies</button>
+    </div>
+</aside>
+<style>
+.cookie-consent[hidden] { display: none; }
+.cookie-consent {
+    position: fixed;
+    right: max(18px, env(safe-area-inset-right));
+    bottom: max(18px, env(safe-area-inset-bottom));
+    left: max(18px, env(safe-area-inset-left));
+    z-index: 999;
+    display: flex;
+    width: min(760px, calc(100% - 36px));
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 0 auto;
+    padding: 18px 20px;
+    border: 1px solid #ffffff1f;
+    border-radius: 18px;
+    background: #171820;
+    color: #f7f8fb;
+    box-shadow: 0 18px 60px #10121a55;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.cookie-consent-copy { display: flex; min-width: 0; align-items: flex-start; gap: 12px; }
+.cookie-consent-icon { display: grid; width: 40px; height: 40px; flex: 0 0 40px; place-items: center; border-radius: 12px; background: #ffffff12; font-size: 19px; }
+.cookie-consent h2 { margin: 0 0 5px; font-size: 14px; }
+.cookie-consent p { margin: 0; color: #c4c6cf; font-size: 11px; line-height: 1.55; }
+.cookie-consent-copy a { display: inline-block; margin-top: 6px; color: #ff9aa1; font-size: 11px; font-weight: 700; text-decoration: none; }
+.cookie-consent-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; }
+.cookie-consent-actions button { min-height: 42px; padding: 0 13px; border: 1px solid #ffffff2a; border-radius: 10px; color: #fff; font: inherit; font-size: 11px; font-weight: 750; cursor: pointer; }
+.cookie-consent-reject { background: #ffffff0b; }
+.cookie-consent-accept { border-color: #e32636 !important; background: #e32636; }
+@media (max-width: 600px) {
+    .cookie-consent {
+        right: max(10px, env(safe-area-inset-right));
+        bottom: max(10px, env(safe-area-inset-bottom));
+        left: max(10px, env(safe-area-inset-left));
+        width: auto;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 13px;
+        padding: 15px;
+        border-radius: 16px;
+    }
+    .cookie-consent-actions { display: grid; grid-template-columns: 1fr 1fr; }
+}
+</style>
+<script>
+(() => {
+    const banner = document.getElementById('cookie-consent');
+    if (!banner) return;
+    const cookieName = 'yj_cookie_consent';
+    const saved = localStorage.getItem(cookieName);
+    if (saved === 'accepted' || saved === 'rejected') return;
+    banner.hidden = false;
+    banner.querySelectorAll('[data-cookie-choice]').forEach(button => {
+        button.addEventListener('click', () => {
+            localStorage.setItem(cookieName, button.dataset.cookieChoice);
+            banner.hidden = true;
+        });
+    });
+})();
+</script>
+
+
+</body>
+</html>

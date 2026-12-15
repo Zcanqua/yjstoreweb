@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Role Admin | YJ Store</title>
+    <link rel="stylesheet" href="../asset/style.css?v=">
+    <style>
+        * { box-sizing: border-box; }
+        body { min-height:100vh; margin:0; padding:32px 18px; background:#000; color:#f6f6f8; font-family:Arial,sans-serif; }
+        .roles-admin { max-width:1100px; margin:auto; }
+        .roles-head { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:22px; }
+        .roles-head h1 { margin:0 0 7px; }
+        .roles-head p { margin:0; color:#92929f; font-size:13px; }
+        .roles-link { color:#ff656b; text-decoration:none; font-size:13px; }
+        .roles-panel { overflow-x:auto; border:1px solid #2b2b36; border-radius:15px; background:#15151c; }
+        .roles-notice,.roles-alert,.roles-error { margin-bottom:16px; padding:13px 15px; border-radius:10px; font-size:13px; }
+        .roles-notice { border:1px solid #60491e; background:#fbbf240b; color:#e7d49e; }
+        .roles-alert { border:1px solid #237147; background:#10251a; color:#a5f3c3; }
+        .roles-error { border:1px solid #ef343c55; background:#ef343c14; color:#ff9da1; }
+        .roles-table { width:100%; min-width:700px; border-collapse:collapse; text-align:left; }
+        .roles-table th,.roles-table td { padding:15px 18px; border-bottom:1px solid #2b2b36; vertical-align:middle; }
+        .roles-table th { color:#92929f; font-size:11px; text-transform:uppercase; letter-spacing:.6px; }
+        .roles-table td { font-size:13px; }
+        .roles-table tr:last-child td { border-bottom:0; }
+        .role-badge { display:inline-block; padding:6px 9px; border-radius:20px; font-size:11px; font-weight:700; }
+        .role-admin { background:#ef343c20; color:#ff858a; }
+        .role-user { background:#24242e; color:#c5c5ce; }
+        .role-actions { display:flex; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:7px; }
+        .role-form { display:flex; }
+        .role-button { padding:9px 12px; border:0; border-radius:8px; background:#ef343c; color:#fff; font-weight:700; cursor:pointer; }
+        .role-button.revoke { border:1px solid #454551; background:#24242e; color:#ddd; }
+        .role-button.ban { border:1px solid #8e252b; background:#3a1519; color:#ff9da1; }
+        .role-button.unban { border:1px solid #237147; background:#10251a; color:#a5f3c3; }
+        .role-self { color:#92929f; font-size:11px; }
+        .user-status { display:inline-block; padding:6px 9px; border-radius:20px; background:#10251a; color:#a5f3c3; font-size:11px; font-weight:700; }
+        .user-status.banned { background:#3a1519; color:#ff9da1; }
+        .pagination { padding:16px; }
+        @media(max-width:650px) {
+            body { padding:20px 10px; }
+            .roles-table th,.roles-table td { padding:11px 8px; }
+            .roles-table th:nth-child(2),.roles-table td:nth-child(2) { display:none; }
+            .roles-table td { font-size:12px; }
+            .role-actions { justify-content:flex-start; }
+            .role-button { padding:8px; font-size:10px; }
+        }
+    </style>
+</head>
+<body class="admin-page">
+<main class="roles-admin">
+    <header class="roles-head">
+        <div>
+            <h1>Kelola Role Admin & Pengguna</h1>
+            <p>Atur akses admin dan status akun pengguna dengan aman.</p>
+        </div>
+        <a class="roles-link" href="../dashboard.html">← Dashboard</a>
+    </header>
+
+    <div class="roles-notice">
+        Akun yang dijadikan admin dapat mengelola toko. Admin terakhir tidak dapat diturunkan role-nya. Pengguna yang diblokir tidak dapat login sampai blokir dibuka; akun admin dan akun yang sedang digunakan tidak dapat diblokir.
+    </div>
+    <div class="roles-alert" role="status"></div><div class="roles-error" role="alert"><div>User Demo</div></div><section class="roles-panel">
+        <table class="roles-table">
+            <thead>
+                <tr>
+                    <th>Nama akun</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th style="text-align:right">Tindakan</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                    <tr>
+                        <td>Mobile Legends</td>
+                        <td>user@example.com</td>
+                        <td>
+                            <span class="role-badge User Demo">
+                                User Demo
+                            </span>
+                        </td>
+                        <td>
+                            <span class="user-status User Demo">
+                                User Demo
+                            </span>
+                        </td>
+                        <td>
+                            
+                                <span class="role-self">Akun Anda</span>
+                            <div class="role-actions">
+                                    <form class="role-form" action="#" method="POST">
+                                        
+                                        <input type="hidden" name="role" value="User Demo">
+                                        <button class="role-button User Demo" type="submit">
+                                            User Demo
+                                        </button>
+                                    </form>
+                                    
+                                        
+                                            <form class="role-form" action="#" method="POST">
+                                                
+                                                <button class="role-button unban" type="submit">Buka Blokir</button>
+                                            </form>
+                                        <form class="role-form" action="#" method="POST" onsubmit="return confirm('Blokir akun ini? Pengguna tidak dapat login sampai blokir dibuka.')">
+                                                <button class="role-button ban" type="submit">Blokir</button>
+                                            </form>
+                                        </div>
+                            </td>
+                    </tr>
+                <tr><td colspan="5">Belum ada akun pengguna.</td></tr>
+                </tbody>
+        </table>
+        <div class="pagination">User Demo</div>
+    </section>
+</main>
+    <!-- COOKIE CONSENT -->
+<aside class="cookie-consent" id="cookie-consent" aria-labelledby="cookie-consent-title" hidden>
+    <div class="cookie-consent-copy">
+        <span class="cookie-consent-icon" aria-hidden="true">🍪</span>
+        <div>
+            <h2 id="cookie-consent-title">Privasi pilihanmu</h2>
+            <p>YJ Store menggunakan cookies penting untuk login dan keamanan. Kamu dapat menerima atau menolak cookies opsional.</p>
+            <a href="../privacy.html">Pelajari kebijakan privasi</a>
+        </div>
+    </div>
+    <div class="cookie-consent-actions">
+        <button class="cookie-consent-reject" type="button" data-cookie-choice="rejected">Tolak cookies</button>
+        <button class="cookie-consent-accept" type="button" data-cookie-choice="accepted">Terima cookies</button>
+    </div>
+</aside>
+<style>
+.cookie-consent[hidden] { display: none; }
+.cookie-consent {
+    position: fixed;
+    right: max(18px, env(safe-area-inset-right));
+    bottom: max(18px, env(safe-area-inset-bottom));
+    left: max(18px, env(safe-area-inset-left));
+    z-index: 999;
+    display: flex;
+    width: min(760px, calc(100% - 36px));
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 0 auto;
+    padding: 18px 20px;
+    border: 1px solid #ffffff1f;
+    border-radius: 18px;
+    background: #171820;
+    color: #f7f8fb;
+    box-shadow: 0 18px 60px #10121a55;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.cookie-consent-copy { display: flex; min-width: 0; align-items: flex-start; gap: 12px; }
+.cookie-consent-icon { display: grid; width: 40px; height: 40px; flex: 0 0 40px; place-items: center; border-radius: 12px; background: #ffffff12; font-size: 19px; }
+.cookie-consent h2 { margin: 0 0 5px; font-size: 14px; }
+.cookie-consent p { margin: 0; color: #c4c6cf; font-size: 11px; line-height: 1.55; }
+.cookie-consent-copy a { display: inline-block; margin-top: 6px; color: #ff9aa1; font-size: 11px; font-weight: 700; text-decoration: none; }
+.cookie-consent-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; }
+.cookie-consent-actions button { min-height: 42px; padding: 0 13px; border: 1px solid #ffffff2a; border-radius: 10px; color: #fff; font: inherit; font-size: 11px; font-weight: 750; cursor: pointer; }
+.cookie-consent-reject { background: #ffffff0b; }
+.cookie-consent-accept { border-color: #e32636 !important; background: #e32636; }
+@media (max-width: 600px) {
+    .cookie-consent {
+        right: max(10px, env(safe-area-inset-right));
+        bottom: max(10px, env(safe-area-inset-bottom));
+        left: max(10px, env(safe-area-inset-left));
+        width: auto;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 13px;
+        padding: 15px;
+        border-radius: 16px;
+    }
+    .cookie-consent-actions { display: grid; grid-template-columns: 1fr 1fr; }
+}
+</style>
+<script>
+(() => {
+    const banner = document.getElementById('cookie-consent');
+    if (!banner) return;
+    const cookieName = 'yj_cookie_consent';
+    const saved = localStorage.getItem(cookieName);
+    if (saved === 'accepted' || saved === 'rejected') return;
+    banner.hidden = false;
+    banner.querySelectorAll('[data-cookie-choice]').forEach(button => {
+        button.addEventListener('click', () => {
+            localStorage.setItem(cookieName, button.dataset.cookieChoice);
+            banner.hidden = true;
+        });
+    });
+})();
+</script>
+
+
+</body>
+</html>

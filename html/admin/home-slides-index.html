@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slide Home | YJ Store Admin</title>
+    <link rel="stylesheet" href="../asset/style.css?v=">
+    <style>
+        body { min-height:100vh; padding:32px 18px; background:#000; color:#f6f6f8; font-family:Arial,sans-serif; }
+        .slides-admin { max-width:1100px; margin:auto; }
+        .slides-head { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:22px; }
+        .slides-head h1 { margin:0 0 7px; }
+        .slides-head p { margin:0; color:#92929f; font-size:13px; }
+        .slides-link { color:#ff656b; text-decoration:none; font-size:13px; }
+        .slides-alert { margin-bottom:16px; padding:12px; border:1px solid #237147; border-radius:9px; background:#10251a; color:#a5f3c3; }
+        .slides-error { margin-bottom:16px; color:#ff9da1; }
+        .slides-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:15px; }
+        .slide-card { padding:18px; border:1px solid #2b2b36; border-radius:15px; background:#15151c; }
+        .slide-card h2 { margin:0 0 14px; font-size:17px; }
+        .slide-preview { display:flex; align-items:center; gap:13px; min-height:115px; margin-bottom:15px; padding:15px; border-radius:12px; background:linear-gradient(120deg,#8f1634,#e32663); background-position:center; background-size:cover; }
+        .slide-preview img { width:82px; height:82px; flex:none; border-radius:10px; object-fit:cover; }
+        .slide-fields { display:grid; gap:11px; }
+        .slide-fields label { display:grid; gap:6px; color:#dddde5; font-size:12px; font-weight:700; }
+        .slide-fields input,.slide-fields textarea,.slide-fields select { width:100%; min-height:40px; padding:9px 10px; border:1px solid #383844; border-radius:8px; background:#101016; color:#f6f6f8; font:inherit; font-size:13px; }
+        .slide-fields textarea { min-height:68px; resize:vertical; }
+        .slide-fields input[type="checkbox"] { width:16px; min-height:16px; }
+        .slide-checkbox { display:flex!important; align-items:center; gap:8px!important; }
+        .slide-fields small { color:#92929f; font-size:11px; font-weight:400; }
+        .slide-actions { display:flex; gap:9px; margin-top:14px; }
+        .slide-actions button { min-height:40px; padding:9px 13px; border:0; border-radius:8px; background:#ef343c; color:white; font-weight:700; cursor:pointer; }
+        .slide-actions .delete { border:1px solid #454551; background:#24242e; color:#ffb1b5; }
+        .slides-empty { padding:20px; border:1px dashed #454551; border-radius:12px; color:#a3a3af; }
+        .slides-help { margin:0 0 18px; color:#92929f; font-size:12px; line-height:1.6; }
+        @media(max-width:520px) { body { padding:22px 13px; } .slides-head { align-items:flex-start; } .slides-grid { grid-template-columns:1fr; } }
+    </style>
+</head>
+<body class="admin-page">
+<main class="slides-admin">
+    <header class="slides-head">
+        <div><h1>Slide Halaman Home</h1><p>Kelola banner promo yang tampil bergantian di halaman utama.</p></div>
+        <a class="slides-link" href="../dashboard.html">← Dashboard</a>
+    </header>
+
+    <div class="slides-alert" role="status"></div><div class="slides-error" role="alert"><div>User Demo</div></div><section class="slide-card" style="margin-bottom:18px">
+        <h2>Tambah slide</h2>
+        <p class="slides-help">Gambar JPG, PNG, atau WebP maksimal 4 MB. Tombol tautan dapat ditambahkan secara opsional.</p>
+        <form action="#" method="POST" enctype="multipart/form-data" class="slide-fields">
+            <label>Teks tombol (opsional)
+                <input name="action_label" value="" maxlength="40" placeholder="Lihat promo">
+            </label>
+            <label>Link tombol (opsional, URL https/http atau path internal seperti /game)
+                <input name="action_url" value="" maxlength="2048" placeholder="/game">
+            </label>
+            <label>Gambar banner (wajib saat menambah)
+                <input type="file" name="image" accept="image/jpeg,image/png,image/webp" required>
+            </label>
+            <label>Urutan tampil
+                <input type="number" name="sort_order" value="" min="0" max="999" required>
+            </label>
+            <input type="hidden" name="is_active" value="0">
+            <label class="slide-checkbox"><input type="checkbox" name="is_active" value="1" checked> Tampilkan di home</label>
+            <div class="slide-actions"><button type="submit">＋ Tambahkan Slide</button></div>
+        </form>
+    </section>
+
+    <h2 style="margin:26px 0 13px">Slide terdaftar</h2>
+    
+        <div class="slides-empty">Belum ada slide admin. Banner bawaan toko tetap ditampilkan sampai slide pertama dibuat.</div>
+    <section class="slides-grid">
+            
+                <article class="slide-card">
+                    <h2>Slide #1 · User Demo</h2>
+                    <div class="slide-preview"  style="background-image:linear-gradient(90deg,#25050ddd,#25050544),url('../asset/games/4z3KoFruBmPjw7KexVJaFjLJXMdZSgCKmvBo7A0q.jpg')" >
+                        
+                            <img src="../asset/games/4z3KoFruBmPjw7KexVJaFjLJXMdZSgCKmvBo7A0q.jpg" alt="Pratinjau User Demo">
+                        </div>
+                    <form action="#" method="POST" enctype="multipart/form-data" class="slide-fields">
+                        
+                        <label>Teks tombol (opsional)
+                            <input name="action_label" value="User Demo" maxlength="40">
+                        </label>
+                        <label>Link tombol (opsional)
+                            <input name="action_url" value="User Demo" maxlength="2048" placeholder="/game">
+                        </label>
+                        <label>Ganti gambar
+                            <input type="file" name="image" accept="image/jpeg,image/png,image/webp">
+                        </label>
+                        
+                            <label class="slide-checkbox"><input type="checkbox" name="remove_image" value="1"> Hapus gambar dan gunakan latar warna</label>
+                        <label>Urutan tampil
+                            <input type="number" name="sort_order" value="User Demo" min="0" max="999" required>
+                        </label>
+                        <input type="hidden" name="is_active" value="0">
+                        <label class="slide-checkbox"><input type="checkbox" name="is_active" value="1" @checked($slide->is_active)> Tampilkan di home</label>
+                        <div class="slide-actions"><button type="submit">Simpan Perubahan</button></div>
+                    </form>
+                    <form action="#" method="POST" onsubmit="return confirm('Hapus slide ini dari halaman home?')">
+                        
+                        <div class="slide-actions"><button type="submit" class="delete">Hapus Slide</button></div>
+                    </form>
+                </article>
+            </section>
+    </main>
+    <!-- COOKIE CONSENT -->
+<aside class="cookie-consent" id="cookie-consent" aria-labelledby="cookie-consent-title" hidden>
+    <div class="cookie-consent-copy">
+        <span class="cookie-consent-icon" aria-hidden="true">🍪</span>
+        <div>
+            <h2 id="cookie-consent-title">Privasi pilihanmu</h2>
+            <p>YJ Store menggunakan cookies penting untuk login dan keamanan. Kamu dapat menerima atau menolak cookies opsional.</p>
+            <a href="../privacy.html">Pelajari kebijakan privasi</a>
+        </div>
+    </div>
+    <div class="cookie-consent-actions">
+        <button class="cookie-consent-reject" type="button" data-cookie-choice="rejected">Tolak cookies</button>
+        <button class="cookie-consent-accept" type="button" data-cookie-choice="accepted">Terima cookies</button>
+    </div>
+</aside>
+<style>
+.cookie-consent[hidden] { display: none; }
+.cookie-consent {
+    position: fixed;
+    right: max(18px, env(safe-area-inset-right));
+    bottom: max(18px, env(safe-area-inset-bottom));
+    left: max(18px, env(safe-area-inset-left));
+    z-index: 999;
+    display: flex;
+    width: min(760px, calc(100% - 36px));
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 0 auto;
+    padding: 18px 20px;
+    border: 1px solid #ffffff1f;
+    border-radius: 18px;
+    background: #171820;
+    color: #f7f8fb;
+    box-shadow: 0 18px 60px #10121a55;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.cookie-consent-copy { display: flex; min-width: 0; align-items: flex-start; gap: 12px; }
+.cookie-consent-icon { display: grid; width: 40px; height: 40px; flex: 0 0 40px; place-items: center; border-radius: 12px; background: #ffffff12; font-size: 19px; }
+.cookie-consent h2 { margin: 0 0 5px; font-size: 14px; }
+.cookie-consent p { margin: 0; color: #c4c6cf; font-size: 11px; line-height: 1.55; }
+.cookie-consent-copy a { display: inline-block; margin-top: 6px; color: #ff9aa1; font-size: 11px; font-weight: 700; text-decoration: none; }
+.cookie-consent-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; }
+.cookie-consent-actions button { min-height: 42px; padding: 0 13px; border: 1px solid #ffffff2a; border-radius: 10px; color: #fff; font: inherit; font-size: 11px; font-weight: 750; cursor: pointer; }
+.cookie-consent-reject { background: #ffffff0b; }
+.cookie-consent-accept { border-color: #e32636 !important; background: #e32636; }
+@media (max-width: 600px) {
+    .cookie-consent {
+        right: max(10px, env(safe-area-inset-right));
+        bottom: max(10px, env(safe-area-inset-bottom));
+        left: max(10px, env(safe-area-inset-left));
+        width: auto;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 13px;
+        padding: 15px;
+        border-radius: 16px;
+    }
+    .cookie-consent-actions { display: grid; grid-template-columns: 1fr 1fr; }
+}
+</style>
+<script>
+(() => {
+    const banner = document.getElementById('cookie-consent');
+    if (!banner) return;
+    const cookieName = 'yj_cookie_consent';
+    const saved = localStorage.getItem(cookieName);
+    if (saved === 'accepted' || saved === 'rejected') return;
+    banner.hidden = false;
+    banner.querySelectorAll('[data-cookie-choice]').forEach(button => {
+        button.addEventListener('click', () => {
+            localStorage.setItem(cookieName, button.dataset.cookieChoice);
+            banner.hidden = true;
+        });
+    });
+})();
+</script>
+
+
+</body>
+</html>

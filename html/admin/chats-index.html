@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Chat Admin | YJ Store</title>
+    <link rel="stylesheet" href="../asset/style.css?v=">
+    <style>
+        body { min-height: 100vh; padding: 32px 18px; background: #000; color: #f5f6fa; font-family: Arial, sans-serif; }
+        .admin-chat-wrap { max-width: 1050px; margin: auto; }
+        .admin-chat-head, .admin-chat-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+        .admin-chat-head { margin-bottom: 22px; }
+        .admin-chat-head h1 { margin: 0 0 6px; font-size: 27px; }
+        .admin-chat-head p, .chat-muted { margin: 0; color: #818898; font-size: 13px; }
+        .admin-chat-card { overflow: hidden; border: 1px solid #e7e9ef; border-radius: 16px; background: white; }
+        .admin-chat-row { padding: 18px 20px; border-bottom: 1px solid #eceef2; color: inherit; text-decoration: none; }
+        .admin-chat-row:last-child { border-bottom: 0; }
+        .admin-chat-row:hover { background: #fff8f8; }
+        .admin-chat-row strong { display: block; margin-bottom: 5px; }
+        .admin-chat-row small { display: block; color: #818898; }
+        .chat-status { padding: 6px 9px; border-radius: 20px; background: #fff0f1; color: #c7192b; font-size: 11px; font-weight: 700; white-space: nowrap; }
+        .chat-status.active { background: #dcfce7; color: #166534; }
+        .chat-empty { padding: 45px 20px; text-align: center; color: #818898; }
+        .chat-back { color: #c7192b; text-decoration: none; font-size: 13px; font-weight: 700; }
+        @media (max-width: 560px) { .admin-chat-row { align-items: flex-start; } .admin-chat-head { align-items: flex-start; flex-direction: column; } }
+    </style>
+</head>
+<body class="admin-page">
+<main
+    class="admin-chat-wrap"
+    id="admin-chat-inbox"
+    data-updates-url="../#"
+    data-page="User Demo"
+>
+    <header class="admin-chat-head">
+        <div>
+            <h1>Inbox Live Chat</h1>
+            <p>Pesan pelanggan yang meminta bantuan langsung dari admin.</p>
+        </div>
+        <a class="chat-back" href="../dashboard.html">← Dashboard</a>
+    </header>
+
+    <p id="chat-refresh-status" class="chat-muted" role="status">Inbox diperbarui otomatis.</p>
+    <section class="admin-chat-card" id="chat-conversations">
+        
+            <a
+                class="admin-chat-row"
+                href="../chats-show.html"
+                data-conversation-id="1"
+                data-status="Berhasil"
+                data-message-count="User Demo"
+            >
+                <div>
+                    <strong>Mobile Legends <span class="chat-muted">(user@example.com)</span></strong>
+                    <small class="chat-preview">Halo, saya membutuhkan bantuan.</small>
+                    <small class="chat-meta">User Demo pesan · User Demo</small>
+                </div>
+                <span class="chat-status Berhasil">
+                    Berhasil
+                </span>
+            </a>
+        <div class="chat-empty">Belum ada percakapan. Pesan pelanggan akan muncul di sini.</div>
+        </section>
+
+    <div style="margin-top:18px">User Demo</div>
+</main>
+<script>
+(() => {
+    const inbox = document.getElementById('admin-chat-inbox');
+    const list = document.getElementById('chat-conversations');
+    const status = document.getElementById('chat-refresh-status');
+
+    function statusText(value) {
+        return value === 'waiting' ? 'Menunggu admin' : (value === 'closed' ? 'Ditutup' : 'Aktif');
+    }
+
+    function renderConversation(conversation) {
+        const link = document.createElement('a');
+        link.className = 'admin-chat-row';
+        link.href = conversation.url;
+        link.dataset.conversationId = conversation.id;
+        link.dataset.status = conversation.status;
+        link.dataset.messageCount = conversation.messages_count;
+
+        const content = document.createElement('div');
+        const name = document.createElement('strong');
+        name.textContent = conversation.user_name + ' (' + conversation.user_email + ')';
+        const preview = document.createElement('small');
+        preview.className = 'chat-preview';
+        preview.textContent = conversation.last_message || 'Belum ada pesan';
+        const meta = document.createElement('small');
+        meta.className = 'chat-meta';
+        meta.textContent = conversation.messages_count + ' pesan · ' + conversation.updated;
+        content.append(name, preview, meta);
+
+        const badge = document.createElement('span');
+        badge.className = 'chat-status' + (conversation.status === 'active' ? ' active' : '');
+        badge.textContent = statusText(conversation.status);
+        link.append(content, badge);
+        return link;
+    }
+
+    async function refreshInbox() {
+        const url = new URL(inbox.dataset.updatesUrl, window.location.origin);
+        url.searchParams.set('page', inbox.dataset.page);
+        const response = await fetch(url, {
+            cache: 'no-store',
+            headers: { Accept: 'application/json' }
+        });
+        if (!response.ok) throw new Error('Inbox tidak dapat diperbarui.');
+        const data = await response.json();
+        const fragment = document.createDocumentFragment();
+        data.conversations.forEach(conversation => fragment.append(renderConversation(conversation)));
+        if (data.conversations.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'chat-empty';
+            empty.textContent = 'Belum ada percakapan. Pesan pelanggan akan muncul di sini.';
+            fragment.append(empty);
+        }
+        list.replaceChildren(fragment);
+        status.textContent = 'Inbox diperbarui otomatis.';
+    }
+
+    async function pollInbox() {
+        try {
+            await refreshInbox();
+        } catch {
+            status.textContent = 'Koneksi terputus — inbox mencoba diperbarui kembali.';
+        } finally {
+            window.setTimeout(pollInbox, 5000);
+        }
+    }
+
+    pollInbox();
+})();
+</script>
+    <!-- COOKIE CONSENT -->
+<aside class="cookie-consent" id="cookie-consent" aria-labelledby="cookie-consent-title" hidden>
+    <div class="cookie-consent-copy">
+        <span class="cookie-consent-icon" aria-hidden="true">🍪</span>
+        <div>
+            <h2 id="cookie-consent-title">Privasi pilihanmu</h2>
+            <p>YJ Store menggunakan cookies penting untuk login dan keamanan. Kamu dapat menerima atau menolak cookies opsional.</p>
+            <a href="../privacy.html">Pelajari kebijakan privasi</a>
+        </div>
+    </div>
+    <div class="cookie-consent-actions">
+        <button class="cookie-consent-reject" type="button" data-cookie-choice="rejected">Tolak cookies</button>
+        <button class="cookie-consent-accept" type="button" data-cookie-choice="accepted">Terima cookies</button>
+    </div>
+</aside>
+<style>
+.cookie-consent[hidden] { display: none; }
+.cookie-consent {
+    position: fixed;
+    right: max(18px, env(safe-area-inset-right));
+    bottom: max(18px, env(safe-area-inset-bottom));
+    left: max(18px, env(safe-area-inset-left));
+    z-index: 999;
+    display: flex;
+    width: min(760px, calc(100% - 36px));
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 0 auto;
+    padding: 18px 20px;
+    border: 1px solid #ffffff1f;
+    border-radius: 18px;
+    background: #171820;
+    color: #f7f8fb;
+    box-shadow: 0 18px 60px #10121a55;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.cookie-consent-copy { display: flex; min-width: 0; align-items: flex-start; gap: 12px; }
+.cookie-consent-icon { display: grid; width: 40px; height: 40px; flex: 0 0 40px; place-items: center; border-radius: 12px; background: #ffffff12; font-size: 19px; }
+.cookie-consent h2 { margin: 0 0 5px; font-size: 14px; }
+.cookie-consent p { margin: 0; color: #c4c6cf; font-size: 11px; line-height: 1.55; }
+.cookie-consent-copy a { display: inline-block; margin-top: 6px; color: #ff9aa1; font-size: 11px; font-weight: 700; text-decoration: none; }
+.cookie-consent-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; }
+.cookie-consent-actions button { min-height: 42px; padding: 0 13px; border: 1px solid #ffffff2a; border-radius: 10px; color: #fff; font: inherit; font-size: 11px; font-weight: 750; cursor: pointer; }
+.cookie-consent-reject { background: #ffffff0b; }
+.cookie-consent-accept { border-color: #e32636 !important; background: #e32636; }
+@media (max-width: 600px) {
+    .cookie-consent {
+        right: max(10px, env(safe-area-inset-right));
+        bottom: max(10px, env(safe-area-inset-bottom));
+        left: max(10px, env(safe-area-inset-left));
+        width: auto;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 13px;
+        padding: 15px;
+        border-radius: 16px;
+    }
+    .cookie-consent-actions { display: grid; grid-template-columns: 1fr 1fr; }
+}
+</style>
+<script>
+(() => {
+    const banner = document.getElementById('cookie-consent');
+    if (!banner) return;
+    const cookieName = 'yj_cookie_consent';
+    const saved = localStorage.getItem(cookieName);
+    if (saved === 'accepted' || saved === 'rejected') return;
+    banner.hidden = false;
+    banner.querySelectorAll('[data-cookie-choice]').forEach(button => {
+        button.addEventListener('click', () => {
+            localStorage.setItem(cookieName, button.dataset.cookieChoice);
+            banner.hidden = true;
+        });
+    });
+})();
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Produk | YJ Store</title>
+
+    <style>
+        :root {
+            --bg: #000;
+            --panel: #15151c;
+            --panel2: #1b1b24;
+            --border: #2b2b36;
+            --red: #ef343c;
+            --text: #f6f6f8;
+            --muted: #92929f;
+            --green: #36d399;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: auto;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            color: #ff656b;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 10px 0;
+            font-size: 30px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 17px;
+            border: 0;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-red {
+            background: var(--red);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #292933;
+            color: white;
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .panel-header h2 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .count {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px 12px;
+            color: var(--muted);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 17px 12px;
+            border-bottom: 1px solid #25252e;
+            font-size: 13px;
+        }
+
+        tbody tr:hover {
+            background: var(--panel2);
+        }
+
+        .product-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .game-name {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .price {
+            color: #f5c542;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .active {
+            background: #123c30;
+            color: var(--green);
+        }
+
+        .inactive {
+            background: #3c2023;
+            color: #ff777d;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .btn-small {
+            padding: 8px 10px;
+            border-radius: 7px;
+            font-size: 12px;
+        }
+
+        .btn-edit {
+            background: #292933;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #3c2023;
+            color: #ff777d;
+        }
+
+        .alert {
+            background: #123c30;
+            color: var(--green);
+            padding: 14px 17px;
+            border: 1px solid #23634f;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .empty {
+            padding: 45px 15px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .empty strong {
+            display: block;
+            color: white;
+            margin-bottom: 8px;
+            font-size: 17px;
+        }
+
+        .pagination {
+            margin-top: 22px;
+        }
+
+        .pagination nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .pagination a,
+        .pagination span {
+            color: white;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding: 20px 14px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .panel {
+                padding: 15px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../asset/responsive.css">
+</head>
+
+<body class="admin-page">
+    <main class="container">
+        <header class="topbar">
+            <div>
+                <div class="eyebrow">YJ Store / Management</div>
+                <h1>Kelola Produk Game</h1>
+                <div class="subtitle">
+                    Tambahkan produk, atur harga, dan kelola katalog game kamu.
+                </div>
+            </div>
+
+            <div class="actions">
+                <a href="../dashboard.html"
+                   class="btn btn-secondary">
+                    ← Dashboard
+                </a>
+
+                <a href="../products-create.html"
+                   class="btn btn-red">
+                    + Tambah Produk
+                </a>
+            </div>
+        </header>
+
+        
+            <div class="alert">
+                
+            </div>
+        <section class="panel">
+            <div class="panel-header">
+                <h2>Daftar Produk</h2>
+
+                <div class="count">
+                    Total User Demo produk
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Produk</th>
+                            <th>Detail</th>
+                            <th>Harga</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        
+                            <tr>
+                                <td>User Demo</td>
+
+                                <td>
+                                    <div class="product-name">
+                                        Paket Diamond
+                                    </div>
+
+                                    <div class="game-name">
+                                        Mobile Legends · User Demo
+                                    </div>
+                                    
+                                        <img src="../asset/games/4z3KoFruBmPjw7KexVJaFjLJXMdZSgCKmvBo7A0q.jpg" alt="Foto Paket Diamond" style="width:64px;height:48px;object-fit:cover;border-radius:7px;margin-top:8px">
+                                    </td>
+
+                                <td>
+                                    Paket pilihan
+                                </td>
+
+                                <td class="price">
+                                    Rp150.000
+                                </td>
+
+                                <td>
+                                    
+                                        <span class="status active">Aktif</span>
+                                    <span class="status inactive">Nonaktif</span>
+                                    </td>
+
+                                <td>
+                                    <div class="actions">
+                                        <a href="../products-edit.html"
+                                           class="btn btn-small btn-edit">
+                                            Edit
+                                        </a>
+
+                                        <form action="#"
+                                              method="POST"
+                                              onsubmit="return confirm('Yakin ingin menghapus produk ini?')">
+                                            
+
+                                            <button type="submit"
+                                                    class="btn btn-small btn-delete">
+                                                Hapus
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        <tr>
+                                <td colspan="6">
+                                    <div class="empty">
+                                        <strong>Belum ada produk</strong>
+                                        Tambahkan produk game pertama kamu untuk mulai mengisi katalog.
+                                        <br><br>
+
+                                        <a href="../products-create.html"
+                                           class="btn btn-red">
+                                            + Tambah Produk Pertama
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                User Demo
+            </div>
+        </section>
+    </main>
+    <!-- COOKIE CONSENT -->
+<aside class="cookie-consent" id="cookie-consent" aria-labelledby="cookie-consent-title" hidden>
+    <div class="cookie-consent-copy">
+        <span class="cookie-consent-icon" aria-hidden="true">🍪</span>
+        <div>
+            <h2 id="cookie-consent-title">Privasi pilihanmu</h2>
+            <p>YJ Store menggunakan cookies penting untuk login dan keamanan. Kamu dapat menerima atau menolak cookies opsional.</p>
+            <a href="../privacy.html">Pelajari kebijakan privasi</a>
+        </div>
+    </div>
+    <div class="cookie-consent-actions">
+        <button class="cookie-consent-reject" type="button" data-cookie-choice="rejected">Tolak cookies</button>
+        <button class="cookie-consent-accept" type="button" data-cookie-choice="accepted">Terima cookies</button>
+    </div>
+</aside>
+<style>
+.cookie-consent[hidden] { display: none; }
+.cookie-consent {
+    position: fixed;
+    right: max(18px, env(safe-area-inset-right));
+    bottom: max(18px, env(safe-area-inset-bottom));
+    left: max(18px, env(safe-area-inset-left));
+    z-index: 999;
+    display: flex;
+    width: min(760px, calc(100% - 36px));
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 0 auto;
+    padding: 18px 20px;
+    border: 1px solid #ffffff1f;
+    border-radius: 18px;
+    background: #171820;
+    color: #f7f8fb;
+    box-shadow: 0 18px 60px #10121a55;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.cookie-consent-copy { display: flex; min-width: 0; align-items: flex-start; gap: 12px; }
+.cookie-consent-icon { display: grid; width: 40px; height: 40px; flex: 0 0 40px; place-items: center; border-radius: 12px; background: #ffffff12; font-size: 19px; }
+.cookie-consent h2 { margin: 0 0 5px; font-size: 14px; }
+.cookie-consent p { margin: 0; color: #c4c6cf; font-size: 11px; line-height: 1.55; }
+.cookie-consent-copy a { display: inline-block; margin-top: 6px; color: #ff9aa1; font-size: 11px; font-weight: 700; text-decoration: none; }
+.cookie-consent-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; }
+.cookie-consent-actions button { min-height: 42px; padding: 0 13px; border: 1px solid #ffffff2a; border-radius: 10px; color: #fff; font: inherit; font-size: 11px; font-weight: 750; cursor: pointer; }
+.cookie-consent-reject { background: #ffffff0b; }
+.cookie-consent-accept { border-color: #e32636 !important; background: #e32636; }
+@media (max-width: 600px) {
+    .cookie-consent {
+        right: max(10px, env(safe-area-inset-right));
+        bottom: max(10px, env(safe-area-inset-bottom));
+        left: max(10px, env(safe-area-inset-left));
+        width: auto;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 13px;
+        padding: 15px;
+        border-radius: 16px;
+    }
+    .cookie-consent-actions { display: grid; grid-template-columns: 1fr 1fr; }
+}
+</style>
+<script>
+(() => {
+    const banner = document.getElementById('cookie-consent');
+    if (!banner) return;
+    const cookieName = 'yj_cookie_consent';
+    const saved = localStorage.getItem(cookieName);
+    if (saved === 'accepted' || saved === 'rejected') return;
+    banner.hidden = false;
+    banner.querySelectorAll('[data-cookie-choice]').forEach(button => {
+        button.addEventListener('click', () => {
+            localStorage.setItem(cookieName, button.dataset.cookieChoice);
+            banner.hidden = true;
+        });
+    });
+})();
+</script>
+
+
+</body>
+</html>

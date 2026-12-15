@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - YJ Store</title>
+    <link rel="stylesheet" href="asset/style.css">
+    <link rel="stylesheet" href="asset/responsive.css">
+</head>
+<body class="home-page">
+    <!-- STOREFRONT HEADER -->
+<header class="storefront-header">
+    <div class="storefront-header-top">
+        <a class="storefront-brand" href="home.html" aria-label="YJ Store - Beranda">
+            <span class="storefront-brand-mark" aria-hidden="true">YJ</span>
+            <span class="storefront-brand-copy">
+                <strong>YJ STORE</strong>
+                <small>Game &amp; Digital</small>
+            </span>
+        </a>
+
+        <div class="storefront-header-actions">
+            <form class="storefront-search" action="game.html" method="GET" role="search">
+                <button class="storefront-search-toggle" type="button" aria-label="Buka pencarian game" aria-expanded="false" aria-controls="storefront-game-search">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                        <path d="m16 16 4.2 4.2"></path>
+                    </svg>
+                    <span>Cari game</span>
+                </button>
+                <input class="storefront-search-input" id="storefront-game-search" type="search" name="q" placeholder="Nama game..." aria-label="Cari game berdasarkan nama atau kategori" autocomplete="off" tabindex="-1">
+                <button class="storefront-search-clear" type="button" aria-label="Hapus pencarian" hidden>×</button>
+            </form>
+
+            <div class="storefront-account-dropdown">
+                <button class="storefront-user-link storefront-account-trigger" type="button" aria-label="Buka menu akun User Demo" aria-expanded="false" aria-controls="storefront-account-menu">
+                    <span class="storefront-user-avatar">U</span>
+                    <span class="storefront-user-copy">
+                        <strong>User Demo</strong>
+                        <small>Akun saya</small>
+                    </span>
+                    <span class="storefront-user-chevron" aria-hidden="true">⌄</span>
+                </button>
+
+                <div class="storefront-account-menu" id="storefront-account-menu" hidden>
+                    <div class="storefront-account-menu-heading">
+                        <div>
+                            <strong>Pengaturan Akun</strong>
+                            <span>User Demo</span>
+                        </div>
+                        <a href="akun.html">Lihat akun</a>
+                    </div>
+
+                    <a class="storefront-account-menu-admin" href="admin/dashboard.html">⚙ Dashboard Admin</a>
+
+                    <section class="storefront-account-menu-section">
+                        <h2>Kelola Akun <span>PERSONAL</span></h2>
+                        <a href="akun-profil.html"><span>♙</span>Informasi Profil</a>
+                        <a href="akun-favorite.html"><span>♡</span>Game Favorit</a>
+                        <a href="transaksi.html"><span>▤</span>Riwayat Transaksi</a>
+                        <a href="point-vouchers.html"><span>🎁</span>Tukar Poin</a>
+                        <a href="saldo.html"><span>＋</span>Isi Saldo</a>
+                    </section>
+
+                    <section class="storefront-account-menu-section">
+                        <h2>Keamanan <span>PERLINDUNGAN</span></h2>
+                        <a href="akun-password.html"><span>♧</span>Ubah Password</a>
+                        <a href="akun-pin.html"><span>▣</span>PIN Transaksi</a>
+                    </section>
+
+                    <section class="storefront-account-menu-section">
+                        <h2>Butuh bantuan? <span>BANTUAN</span></h2>
+                        <a href="chat.html"><span>☏</span>Customer Service</a>
+                        <a href="privacy.html"><span>♧</span>Kebijakan Privasi</a>
+                    </section>
+
+                    <div class="storefront-account-logout">
+                        <a href="login.html" style="display:block;width:100%;text-align:center;padding:10px;color:#c7192b;text-decoration:none;font-weight:700;">↪ Keluar dari Akun</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="storefront-main-nav" aria-label="Navigasi utama">
+        <div class="storefront-main-nav-inner">
+            <a class="active" href="home.html">⌂ <span>Beranda</span></a>
+            <a class="" href="game.html">🎮 <span>Top Up Game</span></a>
+            <a class="" href="transaksi.html">▤ <span>Transaksi</span></a>
+            <a class="" href="forum.html">◉ <span>Forum</span></a>
+            <a class="" href="ewallet.html">◈ <span>E-Wallet</span></a>
+            <a class="" href="chat.html">☏ <span>Obrolan</span></a>
+        </div>
+    </nav>
+</header>
+<script>
+(() => {
+    const search = document.querySelector('.storefront-search');
+    if (search) {
+        const toggle = search.querySelector('.storefront-search-toggle');
+        const input = search.querySelector('.storefront-search-input');
+        const clear = search.querySelector('.storefront-search-clear');
+        const setOpen = open => {
+            search.classList.toggle('is-open', open);
+            toggle.setAttribute('aria-expanded', String(open));
+            input.tabIndex = open ? 0 : -1;
+            if (open) input.focus();
+        };
+        toggle.addEventListener('click', () => {
+            if (search.classList.contains('is-open')) {
+                if (input.value.trim()) { input.focus(); return; }
+                setOpen(false);
+                return;
+            }
+            setOpen(true);
+        });
+        input.addEventListener('input', () => { clear.hidden = input.value.length === 0; });
+        clear.addEventListener('click', () => {
+            input.value = '';
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            input.focus();
+        });
+        document.addEventListener('click', event => {
+            if (!search.contains(event.target) && !input.value.trim()) setOpen(false);
+        });
+    }
+    const dropdown = document.querySelector('.storefront-account-dropdown');
+    if (dropdown) {
+        const trigger = dropdown.querySelector('.storefront-account-trigger');
+        const menu = dropdown.querySelector('.storefront-account-menu');
+        const closeMenu = () => {
+            trigger.setAttribute('aria-expanded', 'false');
+            menu.hidden = true;
+        };
+        trigger.addEventListener('click', () => {
+            const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+            trigger.setAttribute('aria-expanded', String(!isOpen));
+            menu.hidden = isOpen;
+        });
+        document.addEventListener('click', event => {
+            if (!dropdown.contains(event.target)) closeMenu();
+        });
+    }
+})();
+</script>
+
+    <!-- FLOATING POINTS WIDGET -->
+<style>
+.floating-points-widget {
+    position: fixed;
+    right: max(22px, env(safe-area-inset-right));
+    top: 50%;
+    z-index: 110;
+    display: inline-flex;
+    align-items: center;
+    min-height: 56px;
+    border: 1px solid #ffffffa6;
+    border-radius: 999px;
+    background: linear-gradient(120deg, #f04452, #bf172a);
+    color: #fff;
+    box-shadow: 0 9px 26px #a9162b45, 0 2px 6px #151b2a1a;
+    transform: translateY(-50%);
+    transition: transform .25s ease, box-shadow .25s ease, padding .25s ease;
+    animation: floating-points-pulse 3.6s ease-in-out infinite;
+}
+.floating-points-widget:hover, .floating-points-widget.is-open {
+    transform: translateY(calc(-50% - 2px));
+    box-shadow: 0 13px 30px #a9162b55, 0 2px 6px #151b2a1a;
+}
+.floating-points-widget.is-open {
+    gap: 10px;
+    padding: 8px 16px 8px 8px;
+    animation: none;
+}
+.floating-points-toggle {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+.floating-points-icon {
+    display: grid;
+    width: 39px;
+    height: 39px;
+    flex: 0 0 39px;
+    place-items: center;
+    border: 1px solid #ffffff61;
+    border-radius: 50%;
+    background: #ffffff24;
+}
+.floating-points-icon svg { width: 21px; height: 21px; }
+.floating-points-copy {
+    display: grid;
+    grid-template-columns: 0fr;
+    gap: 0;
+    max-width: 0;
+    overflow: hidden;
+    opacity: 0;
+    text-decoration: none;
+    white-space: nowrap;
+    color: #fff;
+    transition: max-width .3s ease, opacity .2s ease, padding .3s ease;
+}
+.floating-points-widget.is-open .floating-points-copy {
+    grid-template-columns: 1fr;
+    max-width: 180px;
+    opacity: 1;
+}
+.floating-points-copy strong { font-size: 12px; line-height: 1.2; }
+.floating-points-copy small { color: #ffe4e7; font-size: 10px; font-weight: 650; }
+@keyframes floating-points-pulse {
+    0%, 74%, 100% { box-shadow: 0 9px 26px #a9162b45, 0 2px 6px #151b2a1a; }
+    82% { box-shadow: 0 9px 26px #a9162b45, 0 0 0 7px #e3263622; }
+    90% { box-shadow: 0 9px 26px #a9162b45, 0 0 0 3px #e3263610; }
+}
+@media (max-width: 700px) {
+    .floating-points-widget { right: max(12px, env(safe-area-inset-right)); min-height: 52px; }
+    .floating-points-widget.is-open { max-width: calc(100vw - 24px); padding-right: 13px; gap: 6px; }
+    .floating-points-toggle { width: 48px; height: 48px; flex-basis: 48px; }
+    .floating-points-copy { font-size: 12px; }
+    .floating-points-widget.is-open .floating-points-copy { max-width: min(180px, calc(100vw - 95px)); }
+}
+</style>
+<div class="floating-points-widget" id="floating-points-widget">
+    <button class="floating-points-toggle" id="floating-points-toggle" type="button" aria-expanded="false" aria-controls="floating-points-copy" aria-label="Tampilkan tautan tukar poin">
+        <span class="floating-points-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 7.5A1.5 1.5 0 0 1 5.5 6h13A1.5 1.5 0 0 1 20 7.5v2a2.5 2.5 0 0 0 0 5v2a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 16.5v-2a2.5 2.5 0 0 0 0-5v-2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M14.5 8.5v1m0 2v1m0 2v1M9 10l5.5 4M14.5 10 9 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        </span>
+    </button>
+    <a class="floating-points-copy" id="floating-points-copy" href="point-vouchers.html" tabindex="-1">
+        <strong>Tukar Poin</strong>
+        <small>2.500 poin tersedia</small>
+    </a>
+</div>
+<script>
+(() => {
+    const widget = document.getElementById('floating-points-widget');
+    const toggle = document.getElementById('floating-points-toggle');
+    const link = document.getElementById('floating-points-copy');
+    if (!widget || !toggle || !link) return;
+    toggle.addEventListener('click', () => {
+        const isOpen = widget.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        link.setAttribute('tabindex', isOpen ? '0' : '-1');
+    });
+})();
+</script>
+
+
+    <!-- NAVBAR ATAS (MOBILE) -->
+    <header class="topbar">
+        <div class="greeting">
+            <p>Selamat datang,</p>
+            <h2>User Demo</h2>
+        </div>
+        <a href="akun.html" class="notification-button profile-button" aria-label="Buka akun">
+            <span class="profile-button-initial">U</span>
+        </a>
+    </header>
+
+    <main class="home-container">
+        <!-- KARTU SALDO -->
+        <section class="balance-card" style="--home-balance-card-color: #5f6569;">
+            <div class="balance-heading">
+                <span class="balance-label">Total Saldo</span>
+                <span class="status-badge"><span class="status-dot"></span> Akun Terdaftar</span>
+            </div>
+            <div class="balance-value">
+                <h1>Rp. 150.000,00</h1>
+                <span class="balance-currency">IDR</span>
+            </div>
+            <div class="points-info">
+                <span>⭐ Point</span>
+                <strong>2.500 Poin</strong>
+            </div>
+            <div class="balance-actions">
+                <a href="saldo.html" class="balance-button"><span>＋</span> Isi Saldo</a>
+                <a href="transaksi.html" class="balance-button secondary"><span>↗</span> Mutasi</a>
+            </div>
+        </section>
+
+        <!-- PROMO DAN BANNER -->
+        <section class="promo-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">PENAWARAN SPESIAL</span>
+                    <h3>Promo &amp; Informasi</h3>
+                </div>
+                <span class="live-label">● UPDATE</span>
+            </div>
+            <div class="promo-slider">
+                <article class="promo-slide promo-one active">
+                    <div class="promo-content">
+                        <span class="promo-tag">YJ STORE</span>
+                        <h2>Top Up Lebih Mudah!</h2>
+                        <p>Lengkapi kebutuhan gaming favoritmu dengan proses cepat dan otomatis.</p>
+                        <a class="promo-action" href="game.html">Jelajahi game <span>→</span></a>
+                    </div>
+                    <div class="promo-art">🎮</div>
+                </article>
+                <article class="promo-slide promo-two">
+                    <div class="promo-content">
+                        <span class="promo-tag">PROMO</span>
+                        <h2>Waktunya Berburu Promo!</h2>
+                        <p>Dapatkan diskon dan voucher poin menarik setiap transaksi.</p>
+                        <a class="promo-action" href="game.html">Lihat katalog <span>→</span></a>
+                    </div>
+                    <div class="promo-art">🎁</div>
+                </article>
+                <article class="promo-slide promo-three">
+                    <div class="promo-content">
+                        <span class="promo-tag">LIMITED ITEM</span>
+                        <h2>Item Limited Roblox</h2>
+                        <p>Jelajahi koleksi item limited Roblox eksklusif dengan harga terbaik.</p>
+                        <a class="promo-action" href="limited.html">Jelajahi item <span>→</span></a>
+                    </div>
+                    <div class="promo-art">💎</div>
+                </article>
+            </div>
+            <div class="slider-dots" aria-label="Navigasi banner">
+                <button class="dot active" type="button" aria-label="Banner 1"></button>
+                <button class="dot" type="button" aria-label="Banner 2"></button>
+                <button class="dot" type="button" aria-label="Banner 3"></button>
+            </div>
+        </section>
+
+        <!-- KATEGORI PRODUK -->
+        <section class="category-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">PILIH KEBUTUHANMU</span>
+                    <h3>Kategori Produk</h3>
+                </div>
+                <span class="muted-text">Pilih layanan</span>
+            </div>
+            <div class="category-grid">
+                <a href="game.html" class="category-card">
+                    <div class="category-icon game-category-icon" aria-hidden="true"><span>🎮</span></div>
+                    <div class="category-info">
+                        <h4>Top Up Game</h4>
+                        <p>Mobile Legends, Free Fire, Roblox, PUBG</p>
+                    </div>
+                    <span class="category-arrow">›</span>
+                </a>
+                <a href="ewallet.html" class="category-card">
+                    <div class="category-icon wallet-icon" aria-hidden="true"><span>💳</span></div>
+                    <div class="category-info">
+                        <h4>Top Up E-Wallet</h4>
+                        <p>DANA, GoPay, OVO, ShopeePay</p>
+                    </div>
+                    <span class="category-arrow">›</span>
+                </a>
+                <a href="limited.html" class="category-card">
+                    <div class="category-icon limited-icon" aria-hidden="true"><span>💎</span></div>
+                    <div class="category-info">
+                        <h4>Item Limited Roblox</h4>
+                        <p>Koleksi item limited khusus Roblox</p>
+                    </div>
+                    <span class="category-arrow">›</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- GAME POPULER -->
+        <section class="home-services-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">GAME POPULER</span>
+                    <h3>Top Up Game</h3>
+                </div>
+                <a class="muted-text home-service-more" href="game.html">Semua game →</a>
+            </div>
+            <div class="game-grid home-popular-grid">
+                <a href="topup-ml.html" class="game-card">
+                    <div class="game-cover"><span class="game-logo-placeholder" aria-hidden="true">ML</span></div>
+                    <div class="game-card-info">
+                        <h3>Mobile Legends</h3>
+                        <p>Top up diamond ML aman &amp; instan</p>
+                        <span class="game-card-action">Lihat produk <b>›</b></span>
+                    </div>
+                </a>
+                <a href="topup-ff.html" class="game-card">
+                    <div class="game-cover"><span class="game-logo-placeholder" aria-hidden="true">FF</span></div>
+                    <div class="game-card-info">
+                        <h3>Free Fire</h3>
+                        <p>Top up diamond FF instan</p>
+                        <span class="game-card-action">Lihat produk <b>›</b></span>
+                    </div>
+                </a>
+                <a href="topup-roblox.html" class="game-card">
+                    <div class="game-cover"><span class="game-logo-placeholder" aria-hidden="true">RO</span></div>
+                    <div class="game-card-info">
+                        <h3>Roblox</h3>
+                        <p>Top up Robux via Gamepass &amp; Login</p>
+                        <span class="game-card-action">Lihat produk <b>›</b></span>
+                    </div>
+                </a>
+                <a href="topup-game.html" class="game-card">
+                    <div class="game-cover"><span class="game-logo-placeholder" aria-hidden="true">PB</span></div>
+                    <div class="game-card-info">
+                        <h3>PUBG Mobile</h3>
+                        <p>Top up Unknown Cash (UC)</p>
+                        <span class="game-card-action">Lihat produk <b>›</b></span>
+                    </div>
+                </a>
+                <a href="topup-game.html" class="game-card">
+                    <div class="game-cover"><span class="game-logo-placeholder" aria-hidden="true">GI</span></div>
+                    <div class="game-card-info">
+                        <h3>Genshin Impact</h3>
+                        <p>Genesis Crystals &amp; Welkin Moon</p>
+                        <span class="game-card-action">Lihat produk <b>›</b></span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- E-WALLET -->
+        <section class="home-services-section home-ewallet-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">DOMPET DIGITAL</span>
+                    <h3>E-Wallet</h3>
+                </div>
+                <a class="muted-text home-service-more" href="ewallet.html">Top up e-wallet →</a>
+            </div>
+            <div class="game-grid home-ewallet-grid">
+                <a href="ewallet.html" class="game-card home-ewallet-card">
+                    <div class="home-ewallet-cover ye-dana"><span>D</span></div>
+                    <div class="game-card-info">
+                        <h3>DANA</h3>
+                        <p>Dompet digital</p>
+                        <span class="game-card-action">Top up <b>›</b></span>
+                    </div>
+                </a>
+                <a href="ewallet.html" class="game-card home-ewallet-card">
+                    <div class="home-ewallet-cover ye-gopay"><span>G</span></div>
+                    <div class="game-card-info">
+                        <h3>GoPay</h3>
+                        <p>Dompet digital</p>
+                        <span class="game-card-action">Top up <b>›</b></span>
+                    </div>
+                </a>
+                <a href="ewallet.html" class="game-card home-ewallet-card">
+                    <div class="home-ewallet-cover ye-ovo"><span>O</span></div>
+                    <div class="game-card-info">
+                        <h3>OVO</h3>
+                        <p>Dompet digital</p>
+                        <span class="game-card-action">Top up <b>›</b></span>
+                    </div>
+                </a>
+                <a href="ewallet.html" class="game-card home-ewallet-card">
+                    <div class="home-ewallet-cover ye-shopee"><span>S</span></div>
+                    <div class="game-card-info">
+                        <h3>ShopeePay</h3>
+                        <p>Dompet digital</p>
+                        <span class="game-card-action">Top up <b>›</b></span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- BANTUAN PELANGGAN -->
+        <section class="help-card">
+            <div class="help-icon">💬</div>
+            <div class="help-content">
+                <h3>Butuh Bantuan?</h3>
+                <p>Hubungi customer service kami yang siap membantu 24/7.</p>
+            </div>
+            <a href="chat.html" class="help-button">Hubungi Admin</a>
+        </section>
+    </main>
+
+    <!-- HOME FOOTER -->
+<footer class="home-footer">
+    <section class="home-footer-brand">
+        <h2>YJ Store</h2>
+        <p>Tempat top up game dan layanan digital dengan proses praktis dan aman.</p>
+    </section>
+    <nav class="home-footer-links" aria-label="Sitemap">
+        <h2>Sitemap</h2>
+        <a href="home.html">Beranda</a>
+        <a href="privacy.html">Kebijakan Privasi</a>
+        <a href="game.html">Daftar Game</a>
+    </nav>
+    <nav class="home-footer-links" aria-label="Akses cepat">
+        <h2>Akses Cepat</h2>
+        <a href="login.html">Masuk</a>
+        <a href="register.html">Daftar</a>
+        <a href="password-otp.html">Lupa Password</a>
+    </nav>
+    <nav class="home-footer-links" aria-label="Layanan">
+        <h2>Layanan</h2>
+        <a href="game.html">Top Up Game</a>
+        <a href="ewallet.html">Top Up E-Wallet</a>
+        <a href="chat.html">Customer Support</a>
+    </nav>
+    <div class="home-footer-bottom">© 2026 YJ Store. Semua hak dilindungi.</div>
+</footer>
+
+    <!-- NAVIGASI BAWAH -->
+<nav class="bottom-nav" aria-label="Navigasi utama">
+    <a href="home.html" class="nav-item active" aria-current="page">
+        <span class="nav-icon">⌂</span>
+        <small>Home</small>
+    </a>
+    <a href="transaksi.html" class="nav-item " >
+        <span class="nav-icon">▤</span>
+        <small>Transaksi</small>
+    </a>
+    <a href="forum.html" class="nav-item " >
+        <span class="nav-icon">💬</span>
+        <small>Forum</small>
+    </a>
+    <a href="chat.html" class="nav-item " >
+        <span class="nav-icon">♧</span>
+        <small>Live Chat</small>
+    </a>
+    <a href="akun.html" class="nav-item " >
+        <span class="nav-icon">♙</span>
+        <small>Akun</small>
+    </a>
+</nav>
+
+
+    <!-- JAVASCRIPT BANNER OTOMATIS -->
+    <script>
+        const slides = document.querySelectorAll('.promo-slide');
+        const dots = document.querySelectorAll('.slider-dots .dot');
+        let currentSlide = 0;
+        let sliderTimer;
+
+        function showSlide(index, direction = (index > currentSlide ? 1 : -1)) {
+            if (index === currentSlide || !slides[index]) return;
+            const previousSlide = slides[currentSlide];
+            const nextSlide = slides[index];
+
+            previousSlide.classList.remove('active');
+            previousSlide.classList.add(direction > 0 ? 'is-leaving-previous' : 'is-leaving-next');
+            nextSlide.classList.remove('is-entering-next', 'is-entering-previous');
+            nextSlide.classList.add(direction > 0 ? 'is-entering-next' : 'is-entering-previous');
+            nextSlide.offsetWidth;
+            nextSlide.classList.remove('is-entering-next', 'is-entering-previous');
+            nextSlide.classList.add('active');
+
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+
+            currentSlide = index;
+            window.setTimeout(() => {
+                previousSlide.classList.remove('is-leaving-next', 'is-leaving-previous');
+            }, 500);
+        }
+
+        function startSlider() {
+            clearInterval(sliderTimer);
+            if (slides.length < 2) return;
+            sliderTimer = setInterval(() => {
+                showSlide((currentSlide + 1) % slides.length, 1);
+            }, 4000);
+        }
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showSlide(index);
+                startSlider();
+            });
+        });
+
+        if (slides.length > 0) {
+            showSlide(0);
+            startSlider();
+        }
+    </script>
+    <!-- COOKIE CONSENT -->
+<aside class="cookie-consent" id="cookie-consent" aria-labelledby="cookie-consent-title" hidden>
+    <div class="cookie-consent-copy">
+        <span class="cookie-consent-icon" aria-hidden="true">🍪</span>
+        <div>
+            <h2 id="cookie-consent-title">Privasi pilihanmu</h2>
+            <p>YJ Store menggunakan cookies penting untuk login dan keamanan. Kamu dapat menerima atau menolak cookies opsional.</p>
+            <a href="privacy.html">Pelajari kebijakan privasi</a>
+        </div>
+    </div>
+    <div class="cookie-consent-actions">
+        <button class="cookie-consent-reject" type="button" data-cookie-choice="rejected">Tolak cookies</button>
+        <button class="cookie-consent-accept" type="button" data-cookie-choice="accepted">Terima cookies</button>
+    </div>
+</aside>
+<style>
+.cookie-consent[hidden] { display: none; }
+.cookie-consent {
+    position: fixed;
+    right: max(18px, env(safe-area-inset-right));
+    bottom: max(18px, env(safe-area-inset-bottom));
+    left: max(18px, env(safe-area-inset-left));
+    z-index: 999;
+    display: flex;
+    width: min(760px, calc(100% - 36px));
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 0 auto;
+    padding: 18px 20px;
+    border: 1px solid #ffffff1f;
+    border-radius: 18px;
+    background: #171820;
+    color: #f7f8fb;
+    box-shadow: 0 18px 60px #10121a55;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.cookie-consent-copy { display: flex; min-width: 0; align-items: flex-start; gap: 12px; }
+.cookie-consent-icon { display: grid; width: 40px; height: 40px; flex: 0 0 40px; place-items: center; border-radius: 12px; background: #ffffff12; font-size: 19px; }
+.cookie-consent h2 { margin: 0 0 5px; font-size: 14px; }
+.cookie-consent p { margin: 0; color: #c4c6cf; font-size: 11px; line-height: 1.55; }
+.cookie-consent-copy a { display: inline-block; margin-top: 6px; color: #ff9aa1; font-size: 11px; font-weight: 700; text-decoration: none; }
+.cookie-consent-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; }
+.cookie-consent-actions button { min-height: 42px; padding: 0 13px; border: 1px solid #ffffff2a; border-radius: 10px; color: #fff; font: inherit; font-size: 11px; font-weight: 750; cursor: pointer; }
+.cookie-consent-reject { background: #ffffff0b; }
+.cookie-consent-accept { border-color: #e32636 !important; background: #e32636; }
+@media (max-width: 600px) {
+    .cookie-consent {
+        right: max(10px, env(safe-area-inset-right));
+        bottom: max(10px, env(safe-area-inset-bottom));
+        left: max(10px, env(safe-area-inset-left));
+        width: auto;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 13px;
+        padding: 15px;
+        border-radius: 16px;
+    }
+    .cookie-consent-actions { display: grid; grid-template-columns: 1fr 1fr; }
+}
+</style>
+<script>
+(() => {
+    const banner = document.getElementById('cookie-consent');
+    if (!banner) return;
+    const cookieName = 'yj_cookie_consent';
+    const saved = localStorage.getItem(cookieName);
+    if (saved === 'accepted' || saved === 'rejected') return;
+    banner.hidden = false;
+    banner.querySelectorAll('[data-cookie-choice]').forEach(button => {
+        button.addEventListener('click', () => {
+            localStorage.setItem(cookieName, button.dataset.cookieChoice);
+            banner.hidden = true;
+        });
+    });
+})();
+</script>
+
+</body>
+</html>

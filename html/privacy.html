@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kebijakan Privasi - YJ Store</title>
+    <link rel="stylesheet" href="asset/style.css?v=">
+    <style>
+        .privacy-page { width:min(92%,850px); margin:32px auto 100px; padding:28px; border:1px solid #eceef2; border-radius:18px; background:white; }
+        .privacy-page h1 { margin:0 0 8px; }
+        .privacy-page h2 { margin:24px 0 8px; font-size:17px; }
+        .privacy-page p, .privacy-page li { color:#596171; line-height:1.75; font-size:14px; }
+        .privacy-page ul { padding-left:20px; }
+        .privacy-back { display:inline-block; margin-bottom:18px; color:#c7192b; text-decoration:none; font-weight:700; }
+    </style>
+</head>
+<body>
+    <!-- STOREFRONT HEADER -->
+<header class="storefront-header">
+    <div class="storefront-header-top">
+        <a class="storefront-brand" href="home.html" aria-label="YJ Store - Beranda">
+            <span class="storefront-brand-mark" aria-hidden="true">YJ</span>
+            <span class="storefront-brand-copy">
+                <strong>YJ STORE</strong>
+                <small>Game &amp; Digital</small>
+            </span>
+        </a>
+
+        <div class="storefront-header-actions">
+            <form class="storefront-search" action="game.html" method="GET" role="search">
+                <button class="storefront-search-toggle" type="button" aria-label="Buka pencarian game" aria-expanded="false" aria-controls="storefront-game-search">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                        <path d="m16 16 4.2 4.2"></path>
+                    </svg>
+                    <span>Cari game</span>
+                </button>
+                <input class="storefront-search-input" id="storefront-game-search" type="search" name="q" placeholder="Nama game..." aria-label="Cari game berdasarkan nama atau kategori" autocomplete="off" tabindex="-1">
+                <button class="storefront-search-clear" type="button" aria-label="Hapus pencarian" hidden>×</button>
+            </form>
+
+            <div class="storefront-account-dropdown">
+                <button class="storefront-user-link storefront-account-trigger" type="button" aria-label="Buka menu akun User Demo" aria-expanded="false" aria-controls="storefront-account-menu">
+                    <span class="storefront-user-avatar">U</span>
+                    <span class="storefront-user-copy">
+                        <strong>User Demo</strong>
+                        <small>Akun saya</small>
+                    </span>
+                    <span class="storefront-user-chevron" aria-hidden="true">⌄</span>
+                </button>
+
+                <div class="storefront-account-menu" id="storefront-account-menu" hidden>
+                    <div class="storefront-account-menu-heading">
+                        <div>
+                            <strong>Pengaturan Akun</strong>
+                            <span>User Demo</span>
+                        </div>
+                        <a href="akun.html">Lihat akun</a>
+                    </div>
+
+                    <a class="storefront-account-menu-admin" href="admin/dashboard.html">⚙ Dashboard Admin</a>
+
+                    <section class="storefront-account-menu-section">
+                        <h2>Kelola Akun <span>PERSONAL</span></h2>
+                        <a href="akun-profil.html"><span>♙</span>Informasi Profil</a>
+                        <a href="akun-favorite.html"><span>♡</span>Game Favorit</a>
+                        <a href="transaksi.html"><span>▤</span>Riwayat Transaksi</a>
+                        <a href="point-vouchers.html"><span>🎁</span>Tukar Poin</a>
+                        <a href="saldo.html"><span>＋</span>Isi Saldo</a>
+                    </section>
+
+                    <section class="storefront-account-menu-section">
+                        <h2>Keamanan <span>PERLINDUNGAN</span></h2>
+                        <a href="akun-password.html"><span>♧</span>Ubah Password</a>
+                        <a href="akun-pin.html"><span>▣</span>PIN Transaksi</a>
+                    </section>
+
+                    <section class="storefront-account-menu-section">
+                        <h2>Butuh bantuan? <span>BANTUAN</span></h2>
+                        <a href="chat.html"><span>☏</span>Customer Service</a>
+                        <a href="privacy.html"><span>♧</span>Kebijakan Privasi</a>
+                    </section>
+
+                    <div class="storefront-account-logout">
+                        <a href="login.html" style="display:block;width:100%;text-align:center;padding:10px;color:#c7192b;text-decoration:none;font-weight:700;">↪ Keluar dari Akun</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="storefront-main-nav" aria-label="Navigasi utama">
+        <div class="storefront-main-nav-inner">
+            <a class="" href="home.html">⌂ <span>Beranda</span></a>
+            <a class="" href="game.html">🎮 <span>Top Up Game</span></a>
+            <a class="" href="transaksi.html">▤ <span>Transaksi</span></a>
+            <a class="" href="forum.html">◉ <span>Forum</span></a>
+            <a class="" href="ewallet.html">◈ <span>E-Wallet</span></a>
+            <a class="" href="chat.html">☏ <span>Obrolan</span></a>
+        </div>
+    </nav>
+</header>
+<script>
+(() => {
+    const search = document.querySelector('.storefront-search');
+    if (search) {
+        const toggle = search.querySelector('.storefront-search-toggle');
+        const input = search.querySelector('.storefront-search-input');
+        const clear = search.querySelector('.storefront-search-clear');
+        const setOpen = open => {
+            search.classList.toggle('is-open', open);
+            toggle.setAttribute('aria-expanded', String(open));
+            input.tabIndex = open ? 0 : -1;
+            if (open) input.focus();
+        };
+        toggle.addEventListener('click', () => {
+            if (search.classList.contains('is-open')) {
+                if (input.value.trim()) { input.focus(); return; }
+                setOpen(false);
+                return;
+            }
+            setOpen(true);
+        });
+        input.addEventListener('input', () => { clear.hidden = input.value.length === 0; });
+        clear.addEventListener('click', () => {
+            input.value = '';
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            input.focus();
+        });
+        document.addEventListener('click', event => {
+            if (!search.contains(event.target) && !input.value.trim()) setOpen(false);
+        });
+    }
+    const dropdown = document.querySelector('.storefront-account-dropdown');
+    if (dropdown) {
+        const trigger = dropdown.querySelector('.storefront-account-trigger');
+        const menu = dropdown.querySelector('.storefront-account-menu');
+        const closeMenu = () => {
+            trigger.setAttribute('aria-expanded', 'false');
+            menu.hidden = true;
+        };
+        trigger.addEventListener('click', () => {
+            const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+            trigger.setAttribute('aria-expanded', String(!isOpen));
+            menu.hidden = isOpen;
+        });
+        document.addEventListener('click', event => {
+            if (!dropdown.contains(event.target)) closeMenu();
+        });
+    }
+})();
+</script>
+
+<main class="privacy-page">
+    <a class="privacy-back" href="akun.html">← Kembali ke akun</a>
+    <h1>Kebijakan Privasi YJ Store</h1>
+    <p>Dokumen ini menjelaskan secara ringkas data yang dipakai oleh aplikasi YJ Store. Lengkapi informasi badan usaha, alamat kontak, dan ketentuan hukum sebelum layanan dipublikasikan.</p>
+
+    <h2>Data yang kami simpan</h2>
+    <p>Data akun seperti nama, email, nomor telepon, game favorit, detail pesanan, serta pesan dukungan disimpan untuk menjalankan layanan. PIN transaksi disimpan dalam bentuk hash, bukan sebagai teks yang dapat dibaca.</p>
+
+    <h2>Pembayaran</h2>
+    <p>Pembayaran eksternal diproses oleh Midtrans. Informasi pembayaran dikirim ke penyedia untuk membuat transaksi dan menerima notifikasi status. Jangan mengirim password akun game, PIN, atau kode OTP melalui chat.</p>
+
+    <h2>Foto dan pesan dukungan</h2>
+    <p>Foto produk dan logo game disimpan pada penyimpanan aplikasi. Pesan live chat dapat dilihat oleh pemilik percakapan dan admin yang memiliki akses.</p>
+
+    <h2>Keamanan, penyimpanan, dan hak pengguna</h2>
+    <p>Kami membatasi akses melalui autentikasi dan role admin, serta menggunakan koneksi HTTPS pada deployment produksi. Pengguna dapat memperbarui profil atau menghubungi admin untuk meminta koreksi maupun penghapusan data, sesuai kewajiban retensi transaksi yang berlaku.</p>
+
+    <h2>Hubungi kami</h2>
+    <p>Untuk pertanyaan privasi, gunakan fitur <a href="chat.html">live chat</a>. Versi kebijakan ini perlu ditinjau dan disesuaikan oleh pemilik layanan sebelum digunakan sebagai dokumen legal.</p>
+</main>
+    <!-- COOKIE CONSENT -->
+<aside class="cookie-consent" id="cookie-consent" aria-labelledby="cookie-consent-title" hidden>
+    <div class="cookie-consent-copy">
+        <span class="cookie-consent-icon" aria-hidden="true">🍪</span>
+        <div>
+            <h2 id="cookie-consent-title">Privasi pilihanmu</h2>
+            <p>YJ Store menggunakan cookies penting untuk login dan keamanan. Kamu dapat menerima atau menolak cookies opsional.</p>
+            <a href="privacy.html">Pelajari kebijakan privasi</a>
+        </div>
+    </div>
+    <div class="cookie-consent-actions">
+        <button class="cookie-consent-reject" type="button" data-cookie-choice="rejected">Tolak cookies</button>
+        <button class="cookie-consent-accept" type="button" data-cookie-choice="accepted">Terima cookies</button>
+    </div>
+</aside>
+<style>
+.cookie-consent[hidden] { display: none; }
+.cookie-consent {
+    position: fixed;
+    right: max(18px, env(safe-area-inset-right));
+    bottom: max(18px, env(safe-area-inset-bottom));
+    left: max(18px, env(safe-area-inset-left));
+    z-index: 999;
+    display: flex;
+    width: min(760px, calc(100% - 36px));
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 0 auto;
+    padding: 18px 20px;
+    border: 1px solid #ffffff1f;
+    border-radius: 18px;
+    background: #171820;
+    color: #f7f8fb;
+    box-shadow: 0 18px 60px #10121a55;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.cookie-consent-copy { display: flex; min-width: 0; align-items: flex-start; gap: 12px; }
+.cookie-consent-icon { display: grid; width: 40px; height: 40px; flex: 0 0 40px; place-items: center; border-radius: 12px; background: #ffffff12; font-size: 19px; }
+.cookie-consent h2 { margin: 0 0 5px; font-size: 14px; }
+.cookie-consent p { margin: 0; color: #c4c6cf; font-size: 11px; line-height: 1.55; }
+.cookie-consent-copy a { display: inline-block; margin-top: 6px; color: #ff9aa1; font-size: 11px; font-weight: 700; text-decoration: none; }
+.cookie-consent-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; }
+.cookie-consent-actions button { min-height: 42px; padding: 0 13px; border: 1px solid #ffffff2a; border-radius: 10px; color: #fff; font: inherit; font-size: 11px; font-weight: 750; cursor: pointer; }
+.cookie-consent-reject { background: #ffffff0b; }
+.cookie-consent-accept { border-color: #e32636 !important; background: #e32636; }
+@media (max-width: 600px) {
+    .cookie-consent {
+        right: max(10px, env(safe-area-inset-right));
+        bottom: max(10px, env(safe-area-inset-bottom));
+        left: max(10px, env(safe-area-inset-left));
+        width: auto;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 13px;
+        padding: 15px;
+        border-radius: 16px;
+    }
+    .cookie-consent-actions { display: grid; grid-template-columns: 1fr 1fr; }
+}
+</style>
+<script>
+(() => {
+    const banner = document.getElementById('cookie-consent');
+    if (!banner) return;
+    const cookieName = 'yj_cookie_consent';
+    const saved = localStorage.getItem(cookieName);
+    if (saved === 'accepted' || saved === 'rejected') return;
+    banner.hidden = false;
+    banner.querySelectorAll('[data-cookie-choice]').forEach(button => {
+        button.addEventListener('click', () => {
+            localStorage.setItem(cookieName, button.dataset.cookieChoice);
+            banner.hidden = true;
+        });
+    });
+})();
+</script>
+
+
+</body>
+</html>
