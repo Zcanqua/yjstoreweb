@@ -11,12 +11,16 @@ class OrderController extends Controller
 {
     public function index(Request $request): JsonResponse
     {
-        $query = Order::query()->with('user')->latest();
+        $validated = $request->validate([
+            'per_page' => ['sometimes', 'integer', 'min:1', 'max:100'],
+        ]);
+
+        $query = Order::query()->with('user')->orderByDesc('id');
         if ($request->user()->role !== 'admin') {
             $query->where('user_id', $request->user()->id);
         }
 
-        $orders = $query->paginate((int) $request->integer('per_page', 12));
+        $orders = $query->cursorPaginate((int) ($validated['per_page'] ?? 12));
 
         return response()->json([
             'status' => 'success',

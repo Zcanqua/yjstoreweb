@@ -11,12 +11,17 @@ class GameController extends Controller
 {
     public function index(Request $request): JsonResponse
     {
-        $query = Game::query()->orderBy('name');
+        $validated = $request->validate([
+            'search' => ['nullable', 'string', 'max:150'],
+            'per_page' => ['sometimes', 'integer', 'min:1', 'max:100'],
+        ]);
+
+        $query = Game::query()->orderBy('name')->orderBy('id');
         if ($request->filled('search')) {
-            $query->where('name', 'like', '%'.$request->string('search').'%');
+            $query->where('name', 'like', '%'.$validated['search'].'%');
         }
 
-        $games = $query->paginate((int) $request->integer('per_page', 12));
+        $games = $query->cursorPaginate((int) ($validated['per_page'] ?? 12));
 
         return response()->json([
             'status' => 'success',

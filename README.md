@@ -74,6 +74,8 @@ Gunakan Bearer Token Sanctum pada endpoint yang dilindungi:
 Authorization: Bearer <token>
 ```
 
+Endpoint daftar game dan pesanan mendukung cursor pagination. Mulai dengan `GET /api/games?per_page=20` atau `GET /api/orders?per_page=20`, lalu kirim nilai `data.next_cursor` sebagai parameter `cursor` untuk mengambil halaman berikutnya. `per_page` menerima nilai 1–100 dan urutan hasil stabil untuk menghindari data ganda/lewat saat berpindah halaman.
+
 Postman Collection tersedia di `postman_collection.json`. Format respons sukses dan error mengikuti `status`, `message`, dan `data` atau `errors`.
 
 ## Pengujian
