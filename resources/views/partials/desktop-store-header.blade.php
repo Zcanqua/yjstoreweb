@@ -18,6 +18,7 @@
 
         .theme-toggle:hover { background: rgba(255, 255, 255, .16); transform: translateY(-1px); }
         .theme-toggle:focus-visible { outline: 2px solid #f04452; outline-offset: 3px; }
+        .home-page .topbar-actions { display: flex; align-items: center; gap: 12px; }
         .theme-toggle .sr-only {
             position: absolute;
             width: 1px;
@@ -92,9 +93,9 @@
         </a>
 
         <div class="storefront-header-actions">
-            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Aktifkan tema gelap" aria-pressed="false" title="Aktifkan tema gelap">
-                <span id="theme-toggle-icon" aria-hidden="true">☾</span>
-                <span class="sr-only" id="theme-toggle-label">Tema gelap</span>
+            <button class="theme-toggle" data-theme-toggle type="button" aria-label="Aktifkan tema gelap" aria-pressed="false" title="Aktifkan tema gelap">
+                <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+                <span class="sr-only theme-toggle-label">Tema gelap</span>
             </button>
             <form class="storefront-search" action="{{ route('game') }}" method="GET" role="search">
                 <button
@@ -206,31 +207,44 @@
 
 <script>
     (() => {
-        const key = 'yj-store-theme';
-        const button = document.getElementById('theme-toggle');
-        const icon = document.getElementById('theme-toggle-icon');
-        const label = document.getElementById('theme-toggle-label');
+        const initializeThemeToggle = () => {
+            const key = 'yj-store-theme';
+            const buttons = document.querySelectorAll('[data-theme-toggle]');
 
-        if (!button || !icon || !label) return;
+            if (!buttons.length) return;
 
-        const setTheme = theme => {
-            const isDark = theme === 'dark';
-            document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
-            button.setAttribute('aria-pressed', String(isDark));
-            button.setAttribute('aria-label', isDark ? 'Aktifkan tema terang' : 'Aktifkan tema gelap');
-            button.title = isDark ? 'Aktifkan tema terang' : 'Aktifkan tema gelap';
-            icon.textContent = isDark ? '☀' : '☾';
-            label.textContent = isDark ? 'Tema terang' : 'Tema gelap';
+            const setTheme = theme => {
+                const isDark = theme === 'dark';
+                document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+                buttons.forEach(button => {
+                    const icon = button.querySelector('.theme-toggle-icon');
+                    const label = button.querySelector('.theme-toggle-label');
+
+                    button.setAttribute('aria-pressed', String(isDark));
+                    button.setAttribute('aria-label', isDark ? 'Aktifkan tema terang' : 'Aktifkan tema gelap');
+                    button.title = isDark ? 'Aktifkan tema terang' : 'Aktifkan tema gelap';
+                    icon.textContent = isDark ? '☀' : '☾';
+                    label.textContent = isDark ? 'Tema terang' : 'Tema gelap';
+                });
+            };
+
+            const savedTheme = localStorage.getItem(key);
+            setTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+            buttons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+                    localStorage.setItem(key, nextTheme);
+                    setTheme(nextTheme);
+                });
+            });
         };
 
-        const savedTheme = localStorage.getItem(key);
-        setTheme(savedTheme === 'dark' ? 'dark' : 'light');
-
-        button.addEventListener('click', () => {
-            const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-            localStorage.setItem(key, nextTheme);
-            setTheme(nextTheme);
-        });
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initializeThemeToggle, { once: true });
+        } else {
+            initializeThemeToggle();
+        }
     })();
 
     (() => {

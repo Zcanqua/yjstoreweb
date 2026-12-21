@@ -66,7 +66,7 @@ class AccountAndPaymentTest extends TestCase
     {
         $this->get(route('home'))
             ->assertOk()
-            ->assertSee('id="theme-toggle"', false)
+            ->assertSee('data-theme-toggle', false)
             ->assertSee('aria-label="Aktifkan tema gelap"', false)
             ->assertSee("localStorage.setItem(key, nextTheme)", false)
             ->assertSee('yj-store-theme', false)

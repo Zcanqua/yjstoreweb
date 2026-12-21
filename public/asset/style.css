@@ -5753,6 +5753,11 @@ button {
 }
 
 @media (max-width: 650px) {
+    .home-page .promo-slide .promo-action {
+        position: static;
+        margin-top: 10px;
+    }
+
     .promo-slider-with-image {
         width: 100%;
         min-height: 0;

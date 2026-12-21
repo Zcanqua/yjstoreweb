@@ -27,24 +27,30 @@
             @endauth
         </div>
 
-        <a href="@auth{{ Auth::user()->role === 'admin' ? route('admin.dashboard') : route('akun') }}@else{{ route('login') }}@endauth"
-           class="notification-button @auth{{ Auth::user()->role === 'admin' ? '' : 'profile-button' }}@endauth"
-           aria-label="@auth{{ Auth::user()->role === 'admin' ? 'Buka dashboard admin' : 'Buka akun' }}@else{{ 'Login ke akun' }}@endauth">
-            @auth
-                @if (Auth::user()->role === 'admin')
-                    ⚙
-                @elseif (Auth::user()->profile_photo_url)
-                    <img src="{{ Auth::user()->profile_photo_url }}" alt="Foto profil {{ Auth::user()->username }}">
+        <div class="topbar-actions">
+            <button class="theme-toggle" data-theme-toggle type="button" aria-label="Aktifkan tema gelap" aria-pressed="false" title="Aktifkan tema gelap">
+                <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+                <span class="sr-only theme-toggle-label">Tema gelap</span>
+            </button>
+            <a href="@auth{{ Auth::user()->role === 'admin' ? route('admin.dashboard') : route('akun') }}@else{{ route('login') }}@endauth"
+               class="notification-button @auth{{ Auth::user()->role === 'admin' ? '' : 'profile-button' }}@endauth"
+               aria-label="@auth{{ Auth::user()->role === 'admin' ? 'Buka dashboard admin' : 'Buka akun' }}@else{{ 'Login ke akun' }}@endauth">
+                @auth
+                    @if (Auth::user()->role === 'admin')
+                        ⚙
+                    @elseif (Auth::user()->profile_photo_url)
+                        <img src="{{ Auth::user()->profile_photo_url }}" alt="Foto profil {{ Auth::user()->username }}">
+                    @else
+                        <span class="profile-button-initial">{{ strtoupper(substr(Auth::user()->username, 0, 1)) }}</span>
+                    @endif
                 @else
-                    <span class="profile-button-initial">{{ strtoupper(substr(Auth::user()->username, 0, 1)) }}</span>
-                @endif
-            @else
-                →
-            @endauth
-            @guest
-                <span class="notification-dot"></span>
-            @endguest
-        </a>
+                    →
+                @endauth
+                @guest
+                    <span class="notification-dot"></span>
+                @endguest
+            </a>
+        </div>
     </header>
 
     <main class="home-container">
